@@ -24,19 +24,21 @@ const ArticleSeoSchema = z.object({
   canonical: z.string(),
 });
 
+// Social-card metadata is not rendered by this app, and the feed omits fields on some articles,
+// so every field is optional: one partial entry must not fail validation of the whole feed.
 const ArticleOgSchema = z.object({
-  title: z.string(),
-  description: z.string(),
-  type: z.string(),
-  image: z.string(),
-  imageAlt: z.string(),
+  title: z.string().optional(),
+  description: z.string().optional(),
+  type: z.string().optional(),
+  image: z.string().nullable().optional(),
+  imageAlt: z.string().optional(),
 });
 
 const ArticleTwitterSchema = z.object({
-  title: z.string(),
-  description: z.string(),
+  title: z.string().optional(),
+  description: z.string().optional(),
   image: z.string().nullable().optional(),
-  imageAlt: z.string(),
+  imageAlt: z.string().optional(),
 });
 
 const ArticleImageMetadataSchema = z.object({
@@ -74,11 +76,12 @@ export const ArticleSchema = z.object({
   subtitle: z.string(),
   author: z.string(),
   summary: z.string(),
-  conclusionTitle: z.string(),
-  conclusionSummary: z.string(),
-  conclusionKeyHeading: z.string(),
-  conclusionKeyText: z.string(),
-  conclusionText: z.string(),
+  // Dropped from the markhazleton.com feed in 2026; kept optional for older cached payloads
+  conclusionTitle: z.string().optional(),
+  conclusionSummary: z.string().optional(),
+  conclusionKeyHeading: z.string().optional(),
+  conclusionKeyText: z.string().optional(),
+  conclusionText: z.string().optional(),
   seo: ArticleSeoSchema,
   og: ArticleOgSchema,
   twitter: ArticleTwitterSchema,
