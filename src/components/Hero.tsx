@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRightCircle,
   Github,
@@ -78,6 +79,12 @@ const Hero: React.FC<{ profileData?: Profile }> = ({ profileData }) => {
                   >
                     {profile.ctaText} <ArrowRightCircle className="ms-2" />
                   </a>
+                  <Link
+                    to="/why-bootstrap"
+                    className="btn btn-outline-light d-inline-flex align-items-center border-2"
+                  >
+                    <Bootstrap className="me-2" /> Why Bootstrap
+                  </Link>
                   <a
                     href="https://github.com/MakeBoldSolutions/BootstrapSpark"
                     className="btn btn-outline-light d-inline-flex align-items-center border-2"

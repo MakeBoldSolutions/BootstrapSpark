@@ -16,6 +16,7 @@ import {
   Envelope,
   PaletteFill,
   ExclamationTriangleFill,
+  QuestionCircle,
 } from "react-bootstrap-icons";
 import { useTheme } from "../contexts/ThemeContext";
 
@@ -28,7 +29,10 @@ const Header: React.FC = () => {
     return location.pathname === path;
   };
 
-  const isHomeActive = location.pathname === "/" || location.pathname === "/about";
+  const isHomeActive =
+    location.pathname === "/" ||
+    location.pathname === "/why-bootstrap" ||
+    location.pathname === "/about";
 
   const isShowcaseActive =
     location.pathname === "/components" ||
@@ -100,6 +104,15 @@ const Header: React.FC = () => {
                       aria-label="Home page"
                     >
                       <House className="me-2" /> Home
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      className={`dropdown-item ${isActive("/why-bootstrap") ? "active" : ""}`}
+                      to="/why-bootstrap"
+                      aria-label="Why Bootstrap page"
+                    >
+                      <QuestionCircle className="me-2" /> Why Bootstrap
                     </Link>
                   </li>
                   <li>
