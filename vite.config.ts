@@ -85,6 +85,12 @@ export default defineConfig({
           src: ".build/data/repositories.json",
           dest: "data", // Build-time repository fallback artifact
         },
+        {
+          // CI deploys prebuilt docs/ (skip_app_build), and Azure SWA only reads the config from
+          // the uploaded folder: without it there is no SPA fallback, CSP or cache headers
+          src: "staticwebapp.config.json",
+          dest: ".",
+        },
       ],
     }),
     strip({
