@@ -107,6 +107,31 @@ describe("ArticleService", () => {
       expect(result.success).toBe(true);
     });
 
+    it("accepts the current feed shape: no conclusion fields and a null og.image", () => {
+      const article: Record<string, unknown> = makeArticle();
+      for (const key of [
+        "conclusionTitle",
+        "conclusionSummary",
+        "conclusionKeyHeading",
+        "conclusionKeyText",
+        "conclusionText",
+      ]) {
+        delete article[key];
+      }
+      article.og = { ...(article.og as object), image: null };
+
+      expect(ArticleSchema.safeParse(article).success).toBe(true);
+    });
+
+    it("accepts partial og and twitter blocks", () => {
+      const article = makeArticle({
+        og: { image: "/img/social.png", imageAlt: "alt" },
+        twitter: { image: "/img/social.png", imageAlt: "alt" },
+      });
+
+      expect(ArticleSchema.safeParse(article).success).toBe(true);
+    });
+
     it("rejects an article with an empty name", () => {
       const result = ArticleSchema.safeParse(makeArticle({ name: "" }));
       expect(result.success).toBe(false);

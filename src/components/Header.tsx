@@ -28,6 +28,8 @@ const Header: React.FC = () => {
     return location.pathname === path;
   };
 
+  const isHomeActive = location.pathname === "/" || location.pathname === "/about";
+
   const isShowcaseActive =
     location.pathname === "/components" ||
     location.pathname === "/advanced-components" ||
@@ -82,23 +84,34 @@ const Header: React.FC = () => {
 
           <div className="collapse navbar-collapse" id="navbarNav">
             <ul className="navbar-nav ms-auto">
-              <li className="nav-item">
-                <Link
-                  className={`nav-link ${isActive("/") ? "active fw-semibold" : ""}`}
-                  to="/"
-                  aria-label="Home page"
+              <li className="nav-item dropdown">
+                <button
+                  className={`nav-link dropdown-toggle btn btn-link text-decoration-none ${isHomeActive ? "active fw-semibold" : ""}`}
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
                 >
                   <House className="me-1" /> Home
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  className={`nav-link ${isActive("/about") ? "active fw-semibold" : ""}`}
-                  to="/about"
-                  aria-label="About page"
-                >
-                  <Person className="me-1" /> About
-                </Link>
+                </button>
+                <ul className="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <Link
+                      className={`dropdown-item ${isActive("/") ? "active" : ""}`}
+                      to="/"
+                      aria-label="Home page"
+                    >
+                      <House className="me-2" /> Home
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      className={`dropdown-item ${isActive("/about") ? "active" : ""}`}
+                      to="/about"
+                      aria-label="About page"
+                    >
+                      <Person className="me-2" /> About
+                    </Link>
+                  </li>
+                </ul>
               </li>
               <li className="nav-item dropdown">
                 <button

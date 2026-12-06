@@ -1,6 +1,4 @@
-/* Placeholder styles for About component */
-
-/* Add your styles here */
+/* About page */
 .intro-paragraph {
   max-width: 800px;
 }
@@ -9,4 +7,33 @@
   width: 28px;
   height: 28px;
   min-width: 28px;
+}
+
+/* Vertical timeline for Bootstrap milestones; colors follow the active theme */
+.about-timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--bs-border-color);
+  margin-left: 0.5rem;
+}
+
+.about-timeline-item {
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+
+.about-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.about-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 7px);
+  top: 0.3rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bs-primary);
+  border: 2px solid var(--bs-body-bg);
 }
