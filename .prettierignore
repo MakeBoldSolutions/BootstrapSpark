@@ -11,6 +11,8 @@ pnpm-lock.yaml
 yarn.lock
 .documentation
 .archive
+.devspark
+agents-registry.json
 .github
 
 # Generated files

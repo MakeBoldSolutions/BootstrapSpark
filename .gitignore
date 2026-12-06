@@ -85,5 +85,5 @@ ehthumbs.db
 .claude/*
 !.claude/commands/
 
-# Bold — local-only recovery scratch, not meant to be committed
-.bold/.backup/
+# DevSpark — personal overrides (never commit)
+.documentation/*/commands/

@@ -2,6 +2,9 @@ import { z } from "zod";
 
 const optionalText = z.string().trim().optional();
 
+/**
+ * Runtime validation schema for a single song row.
+ */
 export const SongSchema = z.object({
   rank: z.number().int().positive(),
   title: z.string().trim().min(1),
@@ -20,6 +23,9 @@ export const SongSchema = z.object({
   thumbnail: z.string().url().optional(),
 });
 
+/**
+ * Runtime validation schema for the full song list.
+ */
 export const SongArraySchema = z.array(SongSchema);
 
 export type Song = z.infer<typeof SongSchema>;

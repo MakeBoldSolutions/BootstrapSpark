@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { VersionManager } from "../utils/version";
 
+/**
+ * Periodically checks whether a newer build has been deployed.
+ * Disabled in development builds.
+ * @param enabled - Set to false to turn checking off.
+ * @returns Whether an update is available and whether a check is in progress.
+ */
 export const useVersionCheck = (enabled: boolean = true) => {
   const [hasUpdate, setHasUpdate] = useState(false);
   const [isChecking, setIsChecking] = useState(false);

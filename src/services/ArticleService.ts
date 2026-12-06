@@ -54,6 +54,9 @@ const ArticleImageMetadataSchema = z.object({
 
 // ── Main article schema ──────────────────────────────────────────────────────
 
+/**
+ * Runtime validation schema for an article from the articles feed.
+ */
 export const ArticleSchema = z.object({
   id: z.number(),
   Section: z.string(),

@@ -80,6 +80,15 @@ export interface ThemeApplicationResult {
   message?: string;
 }
 
+/**
+ * Theme applied when no valid stored preference exists.
+ */
 export const DEFAULT_THEME_ID = "bootstrapspark";
+/**
+ * localStorage key for the user's theme preference.
+ */
 export const THEME_STORAGE_KEY = "bootstrapspark.themePreference";
+/**
+ * DOM id of the `<link>` element that loads the active theme stylesheet.
+ */
 export const THEME_STYLESHEET_ID = "bootstrapspark-runtime-theme";

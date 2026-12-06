@@ -2,6 +2,11 @@
 import { useState, useEffect } from "react";
 import { Variant } from "../types";
 
+/**
+ * Fetches the PromptSpark variant list from a URL.
+ * @param url - Endpoint that returns a JSON array of variants.
+ * @returns The loaded variants, a loading flag, and an error message when the request fails.
+ */
 export const useFetchVariants = (url: string) => {
   const [variants, setVariants] = useState<Variant[]>([]);
   const [loading, setLoading] = useState<boolean>(true);

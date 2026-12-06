@@ -10,6 +10,10 @@ interface SEOProviderProps {
   siteUrl?: string;
 }
 
+/**
+ * Provides page title, description, and canonical URL management to descendants
+ * and writes them to `document.title` and the description and Open Graph meta tags.
+ */
 export const SEOProvider: React.FC<SEOProviderProps> = ({
   children,
   defaultTitle = AppConfig.siteTitle,

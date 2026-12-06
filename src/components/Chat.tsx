@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import * as signalR from "@microsoft/signalr";
 import { Button, Form, Card, Container, Spinner, Alert } from "react-bootstrap";
+import { env } from "../config/env";
 import "./Chat.css";
 
 interface Message {
@@ -43,8 +44,7 @@ interface ChatProps {
  *
  * @returns {JSX.Element} The rendered Chat interface with message history and input
  */
-const SIGNALR_HUB_URL =
-  import.meta.env.VITE_SIGNALR_HUB_URL || "https://web.makeboldspark.com/chatHub";
+const SIGNALR_HUB_URL = env.signalRHubUrl;
 
 const Chat: React.FC<ChatProps> = ({ variantName, initialMessage = "", isInModal = false }) => {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -185,7 +185,7 @@ const Chat: React.FC<ChatProps> = ({ variantName, initialMessage = "", isInModal
                 conversationId.current,
                 variantName
               )
-              .catch(console.error);
+              .catch((error: unknown) => console.error("Failed to send chat message:", error));
           }, 500);
         }
       } catch (error) {
@@ -301,7 +301,7 @@ const Chat: React.FC<ChatProps> = ({ variantName, initialMessage = "", isInModal
             conversationId.current,
             variantName
           )
-          .catch(console.error);
+          .catch((error: unknown) => console.error("Failed to send chat message:", error));
       }
     }
   };
@@ -310,7 +310,7 @@ const Chat: React.FC<ChatProps> = ({ variantName, initialMessage = "", isInModal
     if (userName && chatInput.trim()) {
       connection.current
         ?.invoke("SendMessage", userName, chatInput.trim(), conversationId.current, variantName)
-        .catch(console.error);
+        .catch((error: unknown) => console.error("Failed to send chat message:", error));
       setChatInput("");
     }
   };

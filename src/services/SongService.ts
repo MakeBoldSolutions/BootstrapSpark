@@ -102,6 +102,10 @@ const toSong = (headers: string[], values: string[], rank: number): Song => {
   };
 };
 
+/**
+ * Parses and validates the bundled songs CSV. The result is cached after the first call.
+ * @returns All songs, ordered as in the source data.
+ */
 export const fetchAllSongs = async (): Promise<Song[]> => {
   if (cachedSongs) {
     return cachedSongs;
@@ -123,11 +127,22 @@ export const fetchAllSongs = async (): Promise<Song[]> => {
   return cachedSongs;
 };
 
+/**
+ * Looks up a song by its rank.
+ * @param id - Song rank.
+ * @returns The matching song, or null when none exists.
+ */
 export const getSongById = async (id: number): Promise<Song | null> => {
   const songs = await fetchAllSongs();
   return songs.find((song) => song.rank === id) ?? null;
 };
 
+/**
+ * Filters songs by a case-insensitive match on title, channel, categories, and tags.
+ * @param songs - Songs to search.
+ * @param query - Search text; blank returns the input unchanged.
+ * @returns Matching songs.
+ */
 export const searchSongs = (songs: Song[], query: string): Song[] => {
   if (!query.trim()) {
     return songs;
@@ -140,6 +155,13 @@ export const searchSongs = (songs: Song[], query: string): Song[] => {
   });
 };
 
+/**
+ * Returns a sorted copy of the songs; the input array is not modified.
+ * @param songs - Songs to sort.
+ * @param column - Column to sort by.
+ * @param direction - Sort direction.
+ * @returns A new, sorted array.
+ */
 export const sortSongs = (
   songs: Song[],
   column: SongSortColumn,
@@ -171,6 +193,11 @@ const csvEscape = (value: string): string => {
   return value;
 };
 
+/**
+ * Serializes songs to CSV (rank, title, channel, views, duration), escaping values as needed.
+ * @param songs - Songs to export.
+ * @returns CSV text with a header row.
+ */
 export const exportToCsv = (songs: Song[]): string => {
   const headers = ["rank", "title", "channel", "views", "duration"];
   const lines = songs.map((song) =>
@@ -182,6 +209,11 @@ export const exportToCsv = (songs: Song[]): string => {
   return [headers.join(","), ...lines].join("\n");
 };
 
+/**
+ * Serializes songs to pretty-printed JSON.
+ * @param songs - Songs to export.
+ * @returns JSON text.
+ */
 export const exportToJson = (songs: Song[]): string => {
   return JSON.stringify(songs, null, 2);
 };

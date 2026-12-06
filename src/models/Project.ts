@@ -101,8 +101,18 @@ export const ProjectDataArraySchema = z.array(ProjectDataSchema).min(1, {
 export type ProjectData = z.infer<typeof ProjectDataSchema>;
 export type ProjectDataArray = z.infer<typeof ProjectDataArraySchema>;
 
+/**
+ * Builds the markhazleton.com project page URL for a project slug.
+ * @param slug - Project slug.
+ * @returns Absolute project page URL.
+ */
 export const getProjectUrl = (slug: string): string => `https://markhazleton.com/projects/${slug}`;
 
+/**
+ * Resolves a project image path to an absolute URL.
+ * @param path - Absolute URL, or a site-relative path on markhazleton.com.
+ * @returns The path unchanged when already absolute, otherwise prefixed with the markhazleton.com origin.
+ */
 export const getProjectImageUrl = (path: string): string =>
   path.startsWith("http") ? path : `https://markhazleton.com${path}`;
 
