@@ -120,7 +120,7 @@ graph TD
 <details>
 <summary><strong>🎨 Styling & UI</strong></summary>
 
-- **Bootstrap 5.3.8** - Responsive component framework
+- **Bootstrap 5.3.9** - Responsive component framework
 - **SCSS/Sass 1.105** - Enhanced CSS with variables and mixins
 - **React Bootstrap 2.10** - Bootstrap components for React
 - **Bootstrap Icons 1.13** - Comprehensive icon library
@@ -439,7 +439,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 ## 🛠️ Technology Stack
 
 - **Frontend**: React 19.3, TypeScript 7.0, Vite 8.3
-- **Styling**: Bootstrap 5.3.8, SCSS/Sass, React Bootstrap, Bootstrap Icons
+- **Styling**: Bootstrap 5.3.9, SCSS/Sass, React Bootstrap, Bootstrap Icons
 - **State Management**: React Context API
 - **Routing**: React Router v7.5
 - **APIs**: Axios, OpenWeather, JokeAPI, SignalR (real-time chat), XML2JS (RSS)
