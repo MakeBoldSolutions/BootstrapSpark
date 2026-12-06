@@ -18,6 +18,7 @@ import "./utils/imageUtils";
 // Lazy loaded components for better performance
 const Hero = lazy(() => import("./components/Hero"));
 const About = lazy(() => import("./components/About"));
+const WhyBootstrap = lazy(() => import("./components/WhyBootstrap"));
 const Projects = lazy(() => import("./components/Projects"));
 const Repositories = lazy(() => import("./components/Repositories"));
 const Articles = lazy(() => import("./components/Articles"));
@@ -64,6 +65,7 @@ const AppWithVersionCheck: React.FC = () => {
                 <Routes>
                   <Route path="/" element={<Hero />} />
                   <Route path="/about" element={<About />} />
+                  <Route path="/why-bootstrap" element={<WhyBootstrap />} />
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/repositories" element={<Repositories />} />
                   <Route path="/joke" element={<Joke />} />

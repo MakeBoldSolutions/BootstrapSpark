@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 import AppConfig from "../config/AppConfig.js";
 
 // Get current file path in ES modules
@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 const routes = [
   { path: "/", priority: 1.0, changefreq: "weekly" },
   { path: "/about", priority: 0.8, changefreq: "monthly" },
+  { path: "/why-bootstrap", priority: 0.8, changefreq: "monthly" },
   { path: "/projects", priority: 0.8, changefreq: "monthly" },
   { path: "/repositories", priority: 0.8, changefreq: "weekly" },
   { path: "/articles", priority: 0.8, changefreq: "weekly" },
@@ -58,7 +59,8 @@ ${routes
 export default generateSitemap;
 
 // Run directly if this is the main module
-const isMainModule = import.meta.url === `file://${process.argv[1]}`;
+// pathToFileURL handles Windows drive letters and backslashes (a "file://" + argv[1] string does not)
+const isMainModule = !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMainModule) {
   generateSitemap();
 }
