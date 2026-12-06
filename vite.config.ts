@@ -88,7 +88,8 @@ export default defineConfig({
       ],
     }),
     strip({
-      include: "**/*.js",
+      // Match TS/TSX app modules too: the filter tests module ids, and the app is written in TypeScript
+      include: ["**/*.js", "**/*.ts", "**/*.tsx"],
       functions: ["console.*", "assert.*"],
     }),
   ],

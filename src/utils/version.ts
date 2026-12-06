@@ -4,12 +4,20 @@ declare const __BUILD_DATE__: string;
 // Check if we're in development mode
 const isDevelopment = import.meta.env.DEV;
 
+/**
+ * Version identifier of the running build: the build timestamp in production,
+ * a per-load value in development.
+ */
 export const APP_VERSION = isDevelopment
   ? `dev-${Date.now()}`
   : typeof __BUILD_DATE__ !== "undefined"
     ? __BUILD_DATE__
     : `prod-${Date.now()}`;
 
+/**
+ * Detects newly deployed builds by polling `/index.html` and comparing versions,
+ * storing the last-seen version and check time in localStorage, and forcing a refresh when needed.
+ */
 export class VersionManager {
   private static readonly VERSION_KEY = "app_version";
   private static readonly LAST_CHECK_KEY = "last_version_check";

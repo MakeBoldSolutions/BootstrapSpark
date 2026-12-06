@@ -15,6 +15,12 @@ interface UseDataTableResult {
   goToPage: (page: number) => void;
 }
 
+/**
+ * Manages search, sort, and pagination state for the songs data table.
+ * @param songs - Full song list to filter, sort, and page.
+ * @param pageSize - Number of rows per page (default 10).
+ * @returns The visible page of songs plus the state and handlers that drive the table.
+ */
 export const useDataTable = (songs: Song[], pageSize = 10): UseDataTableResult => {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortColumn, setSortColumn] = useState<SongSortColumn>("rank");

@@ -6,6 +6,10 @@ interface UpdateNotificationProps {
   onDismiss: () => void;
 }
 
+/**
+ * Banner that tells the user a newer build is available.
+ * Renders nothing when `show` is false. `onUpdate` runs when the user accepts the update and `onDismiss` when they close the banner.
+ */
 export const UpdateNotification: React.FC<UpdateNotificationProps> = ({
   show,
   onUpdate,

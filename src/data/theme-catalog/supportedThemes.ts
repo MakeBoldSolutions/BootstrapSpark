@@ -9,6 +9,9 @@ const BOOTSWATCH_DARK_THEMES = new Set([
   "vapor",
 ]);
 
+/**
+ * Bootswatch theme ids offered in the theme switcher, in display order.
+ */
 export const BOOTSWATCH_THEME_IDS = [
   "brite",
   "cerulean",
