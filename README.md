@@ -1,4 +1,4 @@
-﻿# BootstrapSpark
+# BootstrapSpark
 
 <div align="center">
 
@@ -13,7 +13,7 @@
 
 **🚀 A modern, high-performance React portfolio showcasing enterprise-grade web development**
 
-[🌐 Live Demo](https://Bootstrap.makeboldspark.com) • [📖 Documentation](./bold-docs/system/) • [ Report Bug](https://github.com/MakeBoldSolutions/BootstrapSpark/issues)
+[🌐 Live Demo](https://Bootstrap.makeboldspark.com) • [📖 Documentation](./.knowledge/guides/) • [ Report Bug](https://github.com/MakeBoldSolutions/BootstrapSpark/issues)
 
 </div>
 
@@ -47,7 +47,7 @@
 
 ## ⚠️ Important: Content Security Policy (CSP)
 
-**🛑 Before modifying security headers, READ THIS: [Security Guide](bold-docs/system/SECURITY.md)**
+**🛑 Before modifying security headers, READ THIS: [Security Guide](.knowledge/guides/SECURITY.md)**
 
 This site uses a frontend-only architecture that pulls all content from external sources (markhazleton.com). The CSP configuration is **intentionally permissive** and required for the site to function. Tightening the CSP will break:
 
@@ -56,7 +56,7 @@ This site uses a frontend-only architecture that pulls all content from external
 - Development hot reload
 - External API integrations
 
-See the [Security Guide](bold-docs/system/SECURITY.md) for details.
+See the [Security Guide](.knowledge/guides/SECURITY.md) for details.
 
 ---
 
@@ -100,7 +100,7 @@ graph TD
 
 - **📝 TypeScript** - Strict type safety and IntelliSense support
 - **🧪 Modern Tooling** - ESLint, Prettier, SCSS compilation
-- **📚 Documentation** - Comprehensive guides in `bold-docs/system/`
+- **📚 Documentation** - Comprehensive guides in `.knowledge/guides/`
 - **🔄 Hot Reload** - Instant development feedback with Vite
 
 ---
@@ -111,7 +111,7 @@ graph TD
 <summary><strong>🎯 Frontend Core</strong></summary>
 
 - **React 19.3** - Latest React with concurrent features
-- **TypeScript 6.0** - Type safety and modern JavaScript features
+- **TypeScript 7.0** - Type safety and modern JavaScript features
 - **Vite 8.3** - Lightning-fast build tool and development server
 - **React Router 7.18** - Client-side routing and navigation
 
@@ -197,7 +197,7 @@ BootstrapSpark/
 │   └── ⚙️ utils/                   # Utility functions
 ├── ☁️ api/                          # Azure Functions
 │   └── proxy-rss/                  # RSS proxy function
-├── 📖 bold-docs/                   # Project rules, system docs and active work
+├── 📖 .knowledge/                  # Constitution, guides, decisions and release notes
 ├── 🏗️ docs/                        # Production build output
 ├── ⚙️ .github/                     # GitHub workflows and templates
 └── 📋 Configuration files          # Various config files
@@ -252,12 +252,12 @@ npm run dev
 
 Release documentation and GitHub Releases are intentionally connected.
 
-1. Generate release notes and changelog updates for the new version under `bold-docs/system/releases/vX.Y.Z/`.
+1. Generate release notes and changelog updates for the new version under `.knowledge/releases/vX.Y.Z/`.
 2. Commit the generated release artifacts.
 3. Push the release commit to `main`.
 4. Create and push the matching tag, for example `v2.1.0`.
 
-When the tag is pushed, GitHub Actions publishes a GitHub Release whose body comes from `bold-docs/system/releases/vX.Y.Z/release-notes.md` and uploads a packaged build artifact plus checksum.
+When the tag is pushed, GitHub Actions publishes a GitHub Release whose body comes from `.knowledge/releases/vX.Y.Z/release-notes.md` and uploads a packaged build artifact plus checksum.
 
 ### 🔒 Code Quality
 
@@ -347,7 +347,7 @@ npm audit fix
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](./bold-docs/system/CONTRIBUTING.md) for details.
+We welcome contributions! Please see our [Contributing Guide](./.knowledge/guides/CONTRIBUTING.md) for details.
 
 ### 🔄 Development Process
 
@@ -366,9 +366,9 @@ We welcome contributions! Please see our [Contributing Guide](./bold-docs/system
 
 ## 📚 Documentation
 
-- 📖 **[Complete Documentation](./bold-docs/system/)** - Comprehensive guides
-- ️ **[Architecture Guide](./bold-docs/system/ARCHITECTURE.md)** - System design
-- 🚀 **[Deployment Guide](./bold-docs/system/DEPLOYMENT.md)** - Deployment options
+- 📖 **[Complete Documentation](./.knowledge/guides/)** - Comprehensive guides
+- ️ **[Architecture Guide](./.knowledge/guides/ARCHITECTURE.md)** - System design
+- 🚀 **[Deployment Guide](./.knowledge/guides/DEPLOYMENT.md)** - Deployment options
 
 ---
 
@@ -438,7 +438,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: React 19.3, TypeScript 6.0, Vite 8.3
+- **Frontend**: React 19.3, TypeScript 7.0, Vite 8.3
 - **Styling**: Bootstrap 5.3.8, SCSS/Sass, React Bootstrap, Bootstrap Icons
 - **State Management**: React Context API
 - **Routing**: React Router v7.5
@@ -546,7 +546,7 @@ npm run preview # (optional, to preview build)
 
 This project uses **Dependabot** for automated dependency updates and security vulnerability detection.
 
-See [NPM dependency usage](bold-docs/system/NPM_DEPENDENCIES.md) for retained packages and compatibility constraints.
+See [NPM dependency usage](.knowledge/guides/NPM_DEPENDENCIES.md) for retained packages and compatibility constraints.
 
 ### 📚 Dependabot Documentation
 
@@ -592,7 +592,7 @@ Vitest and React Testing Library cover unit, contract, and integration behavior.
 
 Azure Static Web Apps is the primary deployment target. Pull requests run validation; pushes to `main` build and upload the generated `docs/` artifact using Node.js 26 and npm 12.2.0. The Azure action uses `app_location: docs` and `skip_app_build: true`; API source remains in `api/`. Generated artifacts are excluded from source control.
 
-Use `npm run build` and `npm run preview` for local production checks. See the [Deployment Guide](bold-docs/system/DEPLOYMENT.md) and [CI workflow](.github/workflows/azure-static-web-apps-gentle-smoke-063be0b10.yml). GitHub Pages hosting would require a separate artifact workflow and matching Vite base path.
+Use `npm run build` and `npm run preview` for local production checks. See the [Deployment Guide](.knowledge/guides/DEPLOYMENT.md) and [CI workflow](.github/workflows/azure-static-web-apps-gentle-smoke-063be0b10.yml). GitHub Pages hosting would require a separate artifact workflow and matching Vite base path.
 
 ## 🛡️ Maintenance & Updating
 
