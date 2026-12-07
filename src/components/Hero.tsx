@@ -127,7 +127,7 @@ const Hero: React.FC<{ profileData?: Profile }> = ({ profileData }) => {
                     <h5 className="h6 mb-2 text-theme">Core Technologies</h5>
                     <div className="d-flex flex-wrap gap-2 mb-3">
                       <span className="badge bg-primary d-flex align-items-center p-2">
-                        <Braces className="me-1" /> React 18+
+                        <Braces className="me-1" /> React 19
                       </span>
                       <span className="badge bg-info d-flex align-items-center p-2">
                         <FileEarmarkCode className="me-1" /> TypeScript
@@ -145,8 +145,8 @@ const Hero: React.FC<{ profileData?: Profile }> = ({ profileData }) => {
 
                     <ul className="list-group list-group-flush mb-3">
                       <li className="list-group-item border-0 px-0 bg-transparent">
-                        <strong>React 18:</strong> Utilizing the latest React features including
-                        concurrent rendering, automatic batching, and transitions
+                        <strong>React 19:</strong> Utilizing the latest React features including
+                        concurrent rendering, transitions, and lazy-loaded routes with Suspense
                       </li>
                       <li className="list-group-item border-0 px-0 bg-transparent">
                         <strong>TypeScript:</strong> Full type safety across the entire codebase for

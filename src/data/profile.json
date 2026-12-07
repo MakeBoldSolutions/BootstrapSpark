@@ -7,7 +7,7 @@
   "ctaLink": "https://markhazleton.com",
   "about": "This app serves as both a demonstration and a reference implementation for modern React development practices. BootstrapSpark consumes data and services from existing APIs and showcases dynamic routing, client-side state management, and interactive Bootstrap-based UI patterns.",
   "skills": [
-    "React 18+",
+    "React 19",
     "Vite",
     "TypeScript",
     "React Router",
