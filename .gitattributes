@@ -1,0 +1,4 @@
+# Keep LF line endings everywhere, matching .prettierrc "endOfLine": "lf".
+# Without this, core.autocrlf=true on Windows checks files out as CRLF and the
+# pre-commit Prettier run leaves them as LF, so Git reports phantom changes.
+* text=auto eol=lf
