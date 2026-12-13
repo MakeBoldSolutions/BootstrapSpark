@@ -488,7 +488,7 @@
     "image": "/img/promptspark.png",
     "p": "PromptSpark",
     "d": "PromptSpark.Chat is a real-time, workflow-driven chat application built with ASP.NET Core, SignalR, and Adaptive Cards. Users interact with branching multi-step workflows through conversational UI, with optional AI-driven responses via IChatCompletionService.",
-    "h": "https://web.makeboldspark.com/promptspark",
+    "h": "https://demo.makeboldspark.com/chat",
     "slug": "promptspark",
     "summary": "A real-time workflow-driven chat application using SignalR and Adaptive Cards. Users progress through branching JSON-defined workflows with interactive UI, with optional AI integration for handling questions outside the workflow.",
     "keywords": "PromptSpark, SignalR, Adaptive Cards, ASP.NET Core, Workflow, Real-time Chat, AI",
@@ -513,14 +513,6 @@
       "image": "/img/promptspark.png",
       "imageAlt": "PromptSpark project preview"
     },
-    "repository": {
-      "provider": "GitHub",
-      "name": "markhazleton/PromptSpark.Chat",
-      "url": "https://github.com/markhazleton/PromptSpark",
-      "branch": "main",
-      "visibility": "Public",
-      "notes": "Centralized prompt management tooling for WebSpark workloads."
-    },
     "promotion": {
       "pipeline": "WebSpark Platform",
       "currentStage": "Production",
@@ -538,7 +530,7 @@
         },
         {
           "name": "Production",
-          "url": "https://web.makeboldspark.com/promptspark",
+          "url": "https://demo.makeboldspark.com/chat",
           "status": "Active",
           "version": "2025.9.0",
           "lastPromotedOn": "2025-09-15T00:00:00"
@@ -547,7 +539,7 @@
     },
     "role": "core-system",
     "evidenceGroup": "active-systems",
-    "systemUrl": "https://prompt.makeboldspark.com",
+    "systemUrl": "https://demo.makeboldspark.com/chat",
     "image_metadata": {
       "width": 1015,
       "height": 753,
@@ -643,7 +635,7 @@
     "image": "/img/MarkHazleton-PrismSpark-Home.png",
     "p": "PrismSpark: Advanced C#/.NET Syntax Highlighting Library",
     "d": "PrismSpark is a high-performance .NET 10 library that ports PrismJS for server-side syntax highlighting. Features a plugin system (line numbers, copy-to-clipboard, toolbar), hook-based event system, theme engine with CSS generation, and ASP.NET Core MVC integration supporting 20+ languages.",
-    "h": "https://prism.makeboldspark.com",
+    "h": "https://demo.makeboldspark.com/prism",
     "slug": "webspark-prismspark",
     "summary": "High-performance .NET 10 server-side syntax highlighting library with plugin system, hook-based extensibility, theme engine, and ASP.NET Core MVC integration.",
     "keywords": "C#, .NET 10, PrismJS, syntax highlighting, plugin system, theming, ASP.NET Core, NuGet",
@@ -670,8 +662,8 @@
     },
     "repository": {
       "provider": "GitHub",
-      "name": "markhazleton/WebSpark.PrismSpark",
-      "url": "https://github.com/markhazleton/WebSpark.PrismSpark",
+      "name": "MakeBoldSolutions/NuGet",
+      "url": "https://github.com/MakeBoldSolutions/NuGet",
       "branch": "main",
       "visibility": "Public",
       "notes": "PrismSpark is a .NET port of PrismJS, offering syntax highlighting and theming for web applications with support for over 20 languages."
@@ -684,7 +676,7 @@
       "environments": [
         {
           "name": "Production",
-          "url": "https://prism.makeboldspark.com",
+          "url": "https://demo.makeboldspark.com/prism",
           "status": "Active",
           "version": "1.0.0",
           "notes": "Production environment for stable releases."
