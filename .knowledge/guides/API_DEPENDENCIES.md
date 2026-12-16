@@ -4,22 +4,22 @@
 
 This document outlines all external API dependencies used by the ReactSparkPortfolio application. The app integrates with multiple WebSpark ecosystem APIs and third-party services to provide a rich, dynamic user experience.
 
-## Internal WebSpark APIs
+## Internal ApiSpark APIs
 
 ### 1. PromptSpark Variants API
 
-- **Endpoint**: `https://web.makeboldspark.com/api/PromptSpark/Variant`
+- **Endpoint**: `https://makeboldspark.com/api/PromptSpark/Variant`
 - **Purpose**: Fetches AI assistant variants/configurations for the PromptSpark page
 - **Method**: GET
 - **Authentication**: None (public endpoint)
 - **Used By**: `VariantList.tsx`
 - **Response Format**: JSON array of variant objects
-- **Dependencies**: WebSpark backend infrastructure
+- **Dependencies**: ApiSpark backend infrastructure
 
 **curl Example:**
 
 ```bash
-curl -X GET "https://web.makeboldspark.com/api/PromptSpark/Variant" \
+curl -X GET "https://makeboldspark.com/api/PromptSpark/Variant" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json"
 ```
@@ -40,26 +40,26 @@ curl -X GET "https://web.makeboldspark.com/api/PromptSpark/Variant" \
 ]
 ```
 
-### 2. Weather API (OpenWeather via AsyncSpark)
+### 2. Weather API (OpenWeather via ApiSpark)
 
-- **Endpoint**: `https://web.makeboldspark.com/api/asyncspark/openweatherapi/weather`
-- **Purpose**: Provides weather data for various cities through WebSpark proxy
+- **Endpoint**: `https://makeboldspark.com/api/async-demo/weather/with-timeout`
+- **Purpose**: Provides weather data for various cities through the ApiSpark backend
 - **Method**: GET
 - **Parameters**: `location` (city name)
-- **Authentication**: None (proxied through WebSpark)
+- **Authentication**: None (proxied through ApiSpark)
 - **Used By**: `WeatherForecast.tsx`
 - **Response Format**: JSON weather object
-- **Dependencies**: WebSpark AsyncSpark service, OpenWeather API
+- **Dependencies**: ApiSpark weather endpoint (needs its `OpenWeatherMapApiKey` setting), OpenWeather API
 
 **curl Examples:**
 
 ```bash
 # Default cities
-curl -X GET "https://web.makeboldspark.com/api/asyncspark/openweatherapi/weather?location=Dallas"
-curl -X GET "https://web.makeboldspark.com/api/asyncspark/openweatherapi/weather?location=Austin"
+curl -X GET "https://makeboldspark.com/api/async-demo/weather/with-timeout?location=Dallas"
+curl -X GET "https://makeboldspark.com/api/async-demo/weather/with-timeout?location=Austin"
 
 # Custom search
-curl -X GET "https://web.makeboldspark.com/api/asyncspark/openweatherapi/weather?location=New%20York"
+curl -X GET "https://makeboldspark.com/api/async-demo/weather/with-timeout?location=New%20York"
 ```
 
 **Response Structure:**
@@ -69,11 +69,12 @@ curl -X GET "https://web.makeboldspark.com/api/asyncspark/openweatherapi/weather
   "success": true,
   "location": {
     "name": "Dallas",
-    "country": "US"
+    "latitude": 32.78,
+    "longitude": -96.8
   },
-  "current": {
+  "currentConditions": {
     "temperature": 25.5,
-    "description": "Clear sky",
+    "conditionsDescription": "Clear sky",
     "humidity": 45,
     "windSpeed": 10.2
   },
@@ -83,13 +84,13 @@ curl -X GET "https://web.makeboldspark.com/api/asyncspark/openweatherapi/weather
 
 ### 3. SignalR Chat Hub (PromptSpark)
 
-- **Endpoint**: `https://web.makeboldspark.com/chatHub`
+- **Endpoint**: `https://makeboldspark.com/chatHub`
 - **Purpose**: Real-time chat functionality with AI assistants (PromptSpark variants)
 - **Protocol**: WebSocket (SignalR) with fallback transports
 - **Authentication**: None (public hub, no access tokens)
 - **Used By**: `Chat.tsx`
 - **Methods**: `SendMessage`, `ReceiveMessage`
-- **Dependencies**: WebSpark SignalR infrastructure, @microsoft/signalr client
+- **Dependencies**: ApiSpark SignalR infrastructure, @microsoft/signalr client
 
 #### Connection Configuration
 
@@ -99,7 +100,7 @@ curl -X GET "https://web.makeboldspark.com/api/asyncspark/openweatherapi/weather
 import * as signalR from "@microsoft/signalr";
 
 // Hub URL (configurable via environment variable)
-const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://web.makeboldspark.com/chatHub";
+const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://makeboldspark.com/chatHub";
 
 // Build connection
 const connection = new signalR.HubConnectionBuilder()
@@ -119,7 +120,7 @@ const connection = new signalR.HubConnectionBuilder()
 
 **Key Configuration Details:**
 
-1. **URL**: `https://web.makeboldspark.com/chatHub`
+1. **URL**: `https://makeboldspark.com/chatHub`
    - Can be overridden with `VITE_SIGNALR_HUB_URL` environment variable
    - No .env file exists in repo (uses hardcoded default)
 
@@ -140,7 +141,7 @@ const connection = new signalR.HubConnectionBuilder()
 
 5. **Cross-Origin Setup**:
    - Direct cross-origin connection (no proxy)
-   - Connects from localhost:3000 (dev) or Azure Static Web App (prod) to web.makeboldspark.com
+   - Connects from localhost:3000 (dev) or Azure Static Web App (prod) to makeboldspark.com
    - No Vite proxy configuration for SignalR
    - No Next.js/Express middleware involved
 
@@ -177,7 +178,7 @@ connect-src:
   'self'
   https://markhazleton.com
   https://*.markhazleton.com
-  wss://web.makeboldspark.com    ← WebSocket connection
+  wss://makeboldspark.com    ← WebSocket connection
   ws://localhost:*                    ← Dev localhost WebSocket
   http://localhost:*                  ← Dev localhost fallback
 ```
@@ -361,7 +362,7 @@ curl -X GET "https://Bootstrap.makeboldspark.com/api/proxy-rss" \
 ### Environment Variables
 
 - `VITE_BASE_URL`: Base URL for the application
-- `OPENWEATHER_API_KEY`: Direct OpenWeather access (if bypassing WebSpark)
+- `OPENWEATHER_API_KEY`: Direct OpenWeather access (if bypassing ApiSpark)
 
 ### Static Configuration
 
@@ -391,14 +392,14 @@ All API calls implement proper loading states and error boundaries to maintain g
 ### Rate Limiting
 
 - **JokeAPI**: 120 requests/minute
-- **WebSpark APIs**: No documented limits
+- **ApiSpark APIs**: No documented limits
 - **RSS Feeds**: Cached to minimize requests
 
 ## Security Considerations
 
 ### CORS Handling
 
-- WebSpark APIs: Properly configured CORS headers
+- ApiSpark APIs: Properly configured CORS headers
 - JokeAPI: Public API with CORS enabled
 - RSS Feeds: Potential CORS issues handled via proxy function
 
@@ -427,7 +428,7 @@ Use browser DevTools Network tab to monitor:
 
 Consider implementing health check endpoints for:
 
-- WebSpark API availability
+- ApiSpark API availability
 - SignalR hub connectivity
 - RSS feed accessibility
 
@@ -437,11 +438,11 @@ Consider implementing health check endpoints for:
 
 - Monitor JokeAPI for changes or deprecation
 - Keep axios and SignalR libraries updated
-- Verify WebSpark API compatibility
+- Verify ApiSpark API compatibility
 
 ### Breaking Changes
 
-- WebSpark API changes coordinated with backend team
+- ApiSpark API changes coordinated with backend team
 - Third-party API deprecation notices monitored
 - Fallback strategies tested regularly
 

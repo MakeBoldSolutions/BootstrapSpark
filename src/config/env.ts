@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** SignalR hub used by the chat when `VITE_SIGNALR_HUB_URL` is unset or invalid. */
-export const DEFAULT_SIGNALR_HUB_URL = "https://web.makeboldspark.com/chatHub";
+export const DEFAULT_SIGNALR_HUB_URL = "https://makeboldspark.com/chatHub";
 
 const signalRHubUrlSchema = z
   .string()

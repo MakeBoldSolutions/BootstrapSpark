@@ -12,7 +12,7 @@ Use Node.js >=26.0.0 and npm 12.2.0. Run `npm ci` and `npm run build:ci` for val
   This portfolio site is a FRONTEND that pulls ALL content from markhazleton.com backend services:
   - Project images: https://markhazleton.com/img/*.png
   - JSON data feeds: https://markhazleton.com/projects.json, rss.xml
-  - Real-time websockets: wss://web.makeboldspark.com/chatHub
+  - Real-time websockets: wss://makeboldspark.com/chatHub
   - Weather API: https://api.openweathermap.org
   - Joke API: https://v2.jokeapi.dev
 
@@ -27,7 +27,7 @@ Use Node.js >=26.0.0 and npm 12.2.0. Run `npm ci` and `npm run build:ci` for val
   ```
   connect-src: 'self' https://markhazleton.com https://*.markhazleton.com
                https://api.openweathermap.org https://v2.jokeapi.dev
-               wss://web.makeboldspark.com ws://localhost:* http://localhost:*
+               wss://makeboldspark.com ws://localhost:* http://localhost:*
 
   img-src: 'self' data: https: http: blob:
   font-src: 'self' data: https:
