@@ -4,7 +4,7 @@
 
 ## Overview
 
-The PromptSpark Chat component provides real-time AI chat functionality via SignalR WebSocket connections to the WebSpark backend service. This document provides EXACT configuration details for how the SignalR connection works.
+The PromptSpark Chat component provides real-time AI chat functionality via SignalR WebSocket connections to the ApiSpark backend service. This document provides EXACT configuration details for how the SignalR connection works.
 
 ## Table of Contents
 
@@ -29,7 +29,7 @@ The PromptSpark Chat component provides real-time AI chat functionality via Sign
 import * as signalR from "@microsoft/signalr";
 
 // Hub URL from environment or hardcoded default
-const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://web.makeboldspark.com/chatHub";
+const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://makeboldspark.com/chatHub";
 
 // Build the SignalR connection
 connection.current = new signalR.HubConnectionBuilder()
@@ -53,22 +53,22 @@ connection.current = new signalR.HubConnectionBuilder()
 
 ### 1. URL (`withUrl()`)
 
-**Exact URL**: `https://web.makeboldspark.com/chatHub`
+**Exact URL**: `https://makeboldspark.com/chatHub`
 
 - **Protocol**: HTTPS (upgrades to WSS for WebSocket)
-- **Domain**: `web.makeboldspark.com`
+- **Domain**: `makeboldspark.com`
 - **Path**: `/chatHub`
-- **WebSocket URL**: `wss://web.makeboldspark.com/chatHub` (after upgrade)
+- **WebSocket URL**: `wss://makeboldspark.com/chatHub` (after upgrade)
 
 **Environment Variable Override**:
 
 ```typescript
-const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://web.makeboldspark.com/chatHub";
+const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://makeboldspark.com/chatHub";
 ```
 
 - Variable name: `VITE_SIGNALR_HUB_URL`
 - **Current state**: No `.env` file exists in the repository
-- **Production**: Uses hardcoded default (`https://web.makeboldspark.com/chatHub`)
+- **Production**: Uses hardcoded default (`https://makeboldspark.com/chatHub`)
 - **Development**: Uses hardcoded default (no override)
 
 ### 2. Options Object
@@ -86,8 +86,8 @@ SignalR attempts transports in this order:
 
 1. **WebSockets** (`signalR.HttpTransportType.WebSockets`)
    - Preferred (bidirectional, low latency)
-   - Protocol: `wss://web.makeboldspark.com/chatHub`
-   - Requires CSP: `connect-src wss://web.makeboldspark.com`
+   - Protocol: `wss://makeboldspark.com/chatHub`
+   - Requires CSP: `connect-src wss://makeboldspark.com`
 
 2. **Server-Sent Events** (`signalR.HttpTransportType.ServerSentEvents`)
    - Fallback if WebSockets fail
@@ -153,7 +153,7 @@ SignalR attempts transports in this order:
 
 ### Direct Cross-Origin Connection
 
-**Answer**: ❌ **NO PROXY** is used. The application connects DIRECTLY to `web.makeboldspark.com` from the browser.
+**Answer**: ❌ **NO PROXY** is used. The application connects DIRECTLY to `makeboldspark.com` from the browser.
 
 **Architecture**:
 
@@ -165,11 +165,11 @@ SignalR attempts transports in this order:
 │  (Azure Static App) │      │
 └─────────────────────┘      │
                              │ Direct WebSocket Connection
-                             │ wss://web.makeboldspark.com/chatHub
+                             │ wss://makeboldspark.com/chatHub
                              │
                              ▼
                     ┌─────────────────────┐
-                    │  WebSpark Server    │
+                    │  ApiSpark Server    │
                     │  SignalR Hub        │
                     │  (markhazleton.com) │
                     └─────────────────────┘
@@ -221,7 +221,7 @@ The site runs on a **different origin** from the SignalR hub, requiring explicit
 
 **Production Origin**: `https://[your-azure-static-app].azurestaticapps.net` or custom domain  
 **Development Origin**: `http://localhost:3000`  
-**SignalR Origin**: `https://web.makeboldspark.com` (CROSS-ORIGIN)
+**SignalR Origin**: `https://makeboldspark.com` (CROSS-ORIGIN)
 
 #### CSP Configuration
 
@@ -236,8 +236,8 @@ Content-Security-Policy:
   connect-src
     'self'
     https://markhazleton.com
-    https://*.markhazleton.com           ← Covers web.makeboldspark.com
-    wss://web.makeboldspark.com      ← WebSocket connection
+    https://*.markhazleton.com           ← Site images and data
+    wss://makeboldspark.com      ← WebSocket connection
     ws://localhost:*                      ← Local dev WebSocket
     http://localhost:*                    ← Local dev HTTP fallback
     https://v2.jokeapi.dev
@@ -251,14 +251,14 @@ Content-Security-Policy:
 
 **Critical CSP Rules for SignalR**:
 
-| Directive     | Value                         | Purpose                                             |
-| ------------- | ----------------------------- | --------------------------------------------------- |
-| `connect-src` | `wss://web.makeboldspark.com` | Allow WebSocket connection                          |
-| `connect-src` | `https://*.markhazleton.com`  | Allow HTTPS fallback transports (SSE, Long Polling) |
-| `connect-src` | `ws://localhost:*`            | Allow local dev WebSocket                           |
-| `connect-src` | `http://localhost:*`          | Allow local dev HTTP fallback                       |
+| Directive     | Value                        | Purpose                                             |
+| ------------- | ---------------------------- | --------------------------------------------------- |
+| `connect-src` | `wss://makeboldspark.com`    | Allow WebSocket connection                          |
+| `connect-src` | `https://*.markhazleton.com` | Allow HTTPS fallback transports (SSE, Long Polling) |
+| `connect-src` | `ws://localhost:*`           | Allow local dev WebSocket                           |
+| `connect-src` | `http://localhost:*`         | Allow local dev HTTP fallback                       |
 
-**⚠️ WARNING**: Do NOT remove `wss://web.makeboldspark.com` or SignalR will fail with CSP errors.
+**⚠️ WARNING**: Do NOT remove `wss://makeboldspark.com` or SignalR will fail with CSP errors.
 
 ### CORS Headers
 
@@ -419,7 +419,7 @@ connection.current.onreconnected(() => {
 **Usage**:
 
 ```typescript
-const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://web.makeboldspark.com/chatHub";
+const hubUrl = import.meta.env.VITE_SIGNALR_HUB_URL || "https://makeboldspark.com/chatHub";
 ```
 
 **Current State**: ❌ No `.env` file exists in the repository
@@ -444,11 +444,11 @@ VITE_SIGNALR_HUB_URL=https://your-custom-hub.com/chatHub
 **Symptom**:
 
 ```
-Refused to connect to 'wss://web.makeboldspark.com/chatHub'
+Refused to connect to 'wss://makeboldspark.com/chatHub'
 because it violates the following Content Security Policy directive: "connect-src 'self'"
 ```
 
-**Solution**: Verify CSP includes `wss://web.makeboldspark.com` in `connect-src`
+**Solution**: Verify CSP includes `wss://makeboldspark.com` in `connect-src`
 
 **Files to Check**:
 
@@ -471,7 +471,7 @@ Error: Failed to start the connection: Error: Server timeout elapsed without rec
 
 **Solution**:
 
-- Check server status at `https://web.makeboldspark.com`
+- Check server status at `https://makeboldspark.com`
 - Verify network allows WebSocket connections
 - Check browser DevTools Network tab for failed WebSocket upgrade
 
@@ -495,11 +495,11 @@ Information: ServerSentEvents failed; trying Long Polling...
 **Symptom**:
 
 ```
-Access to XMLHttpRequest at 'https://web.makeboldspark.com/chatHub/negotiate'
+Access to XMLHttpRequest at 'https://makeboldspark.com/chatHub/negotiate'
 from origin 'http://localhost:3000' has been blocked by CORS policy
 ```
 
-**Solution**: Verify server (WebSpark) has correct CORS headers:
+**Solution**: Verify server (ApiSpark) has correct CORS headers:
 
 ```
 Access-Control-Allow-Origin: *
@@ -535,7 +535,7 @@ Access-Control-Allow-Headers: Content-Type, X-Requested-With
                           │
                           ▼
 ┌─────────────────────────────────────────────────────────┐
-│           web.makeboldspark.com Server              │
+│              makeboldspark.com Server                   │
 │  ┌─────────────────────────────────────────────────┐   │
 │  │  SignalR Hub (/chatHub)                         │   │
 │  │  - Receives: SendMessage(user, msg, convId, v)  │   │
@@ -566,14 +566,14 @@ Access-Control-Allow-Headers: Content-Type, X-Requested-With
 
 **Exact SignalR Setup**:
 
-- **URL**: `https://web.makeboldspark.com/chatHub` (hardcoded, no .env override in use)
+- **URL**: `https://makeboldspark.com/chatHub` (hardcoded, no .env override in use)
 - **Transports**: WebSockets → SSE → Long Polling (all enabled)
 - **Authentication**: None (public hub, no access token)
 - **Credentials**: Not sent (`withCredentials: false`)
 - **Timeout**: 30 seconds
 - **Reconnection**: Automatic (0ms, 2s, 10s, 30s) + Manual (1s, 2s, 4s) + User-triggered
 - **Proxy**: None (direct cross-origin connection)
-- **CSP**: Explicitly allows `wss://web.makeboldspark.com` and `https://*.markhazleton.com`
+- **CSP**: Explicitly allows `wss://makeboldspark.com` and `https://*.markhazleton.com`
 - **CORS**: Server allows all origins (`Access-Control-Allow-Origin: *`)
 
-**No proxying, no middleware, no reverse proxy — just a direct browser → WebSpark WebSocket connection.**
+**No proxying, no middleware, no reverse proxy — just a direct browser → ApiSpark WebSocket connection.**

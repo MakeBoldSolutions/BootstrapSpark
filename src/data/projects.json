@@ -1274,7 +1274,7 @@
     "image": "/img/MarkHazleton-ChatGPT-TriviaSparkHome.png",
     "p": "TriviaSpark: Multiplayer Trivia Game",
     "d": "TriviaSpark is a multiplayer trivia game developed as an experiment in ChatGPT-assisted development. Built with .NET, it leverages a public Trivia API for question data with features including user registration, leaderboards, and customizable UI for web and mobile.",
-    "h": "https://web.makeboldspark.com/triviaspark",
+    "h": "https://makeboldspark.com/TriviaSpark",
     "slug": "trivia-spark",
     "summary": "A multiplayer trivia game developed as a ChatGPT-assisted development experiment. Features public Trivia API integration, user registration, leaderboards, and customizable UI for web and mobile.",
     "keywords": "Trivia Game, .NET, C#, Multiplayer, ChatGPT, Trivia API, Web Application, Game Development",
