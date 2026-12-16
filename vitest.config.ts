@@ -18,7 +18,7 @@ export default defineConfig({
         "*.config.*",
         "docs/",
         "dist/",
-        ".documentation/",
+        ".devspark.work/",
         "scripts/",
         "**/*.d.ts",
         "**/*.test.ts",
@@ -32,7 +32,7 @@ export default defineConfig({
       },
     },
     include: ["tests/**/*.test.ts", "tests/**/*.test.tsx", "src/**/*.test.ts", "src/**/*.test.tsx"],
-    exclude: ["node_modules", "docs", "dist", ".documentation"],
+    exclude: ["node_modules", "docs", "dist", ".devspark.work"],
   },
   resolve: {
     alias: {

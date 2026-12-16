@@ -86,4 +86,4 @@ ehthumbs.db
 !.claude/commands/
 
 # DevSpark — personal overrides (never commit)
-.documentation/*/commands/
+.devspark.work/*/commands/

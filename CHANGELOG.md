@@ -1,7 +1,7 @@
 # Changelog
 
 Archive-run entries (operational decisions, rationale, and archived artifacts) are recorded here.
-For versioned release history, see [.documentation/CHANGELOG.md](.documentation/CHANGELOG.md).
+For versioned release history, see [the project changelog](.knowledge/guides/CHANGELOG.md).
 
 ---
 

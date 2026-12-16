@@ -9,9 +9,11 @@ coverage
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
-.documentation
+.devspark.work
 .archive
 .devspark
+.claude/commands/devspark-*.md
+.codex/prompts/devspark-*.md
 agents-registry.json
 .github
 
