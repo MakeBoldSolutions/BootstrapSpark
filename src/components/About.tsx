@@ -121,14 +121,14 @@ const About: React.FC = () => {
               <BookmarkStar className="text-primary me-2" /> About BootstrapSpark
             </h2>
             <p>
-              BootstrapSpark is part of the WebSpark suite: a single-page application built with
-              React 19, TypeScript, Vite and Bootstrap 5.3 that shows how a Bootstrap front end can
-              be driven by real APIs. It consumes data and services from the .NET-powered WebSpark
-              APIs and showcases components, site demos and switchable Bootswatch themes.
+              BootstrapSpark is part of Make Bold Spark: a single-page application built with React
+              19, TypeScript, Vite and Bootstrap 5.3 that shows how a Bootstrap front end can be
+              driven by real APIs. It consumes data and services from the .NET-powered Make Bold
+              Spark API and showcases components, site demos and switchable Bootswatch themes.
             </p>
             <p className="mb-0">
-              It follows the WebSpark philosophy: <strong>"Show, not just tell."</strong> The code
-              is meant to be dissected, forked and extended for your own projects.
+              It follows the Make Bold Spark philosophy: <strong>"Show, not just tell."</strong> The
+              code is meant to be dissected, forked and extended for your own projects.
             </p>
           </div>
         </div>

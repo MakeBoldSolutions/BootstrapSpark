@@ -15,6 +15,44 @@ import {
 } from "react-bootstrap-icons";
 import defaultProfile from "../data/profile.json";
 
+/** The five steps of the Make Bold Spark family, as makeboldspark.com presents them. */
+const familySteps = [
+  {
+    title: "Plan",
+    description: "decide what to build before anyone writes code.",
+    sites: [{ name: "DevSpark", url: "https://dev.makeboldspark.com" }],
+  },
+  {
+    title: "Build",
+    description: "free .NET packages with guides and live demos.",
+    sites: [
+      { name: "NuGet Packages", url: "https://nuget.makeboldspark.com" },
+      { name: "Demos", url: "https://demo.makeboldspark.com" },
+    ],
+  },
+  {
+    title: "Design",
+    description: "see the same ideas in different frameworks.",
+    sites: [
+      { name: "Tailwind Showcase", url: "https://tailwind.makeboldspark.com" },
+      { name: "UI Sample", url: "https://ui.makeboldspark.com" },
+    ],
+  },
+  {
+    title: "Measure",
+    description: "find out what really happened in a repository.",
+    sites: [
+      { name: "GitHub Stats", url: "https://github-stats.makeboldspark.com" },
+      { name: "Git Spark", url: "https://git-spark.makeboldspark.com" },
+    ],
+  },
+  {
+    title: "Use",
+    description: "finished apps and games.",
+    sites: [{ name: "All the sites", url: "https://makeboldspark.com" }],
+  },
+];
+
 interface Profile {
   name: string;
   profession: string;
@@ -258,166 +296,42 @@ const Hero: React.FC<{ profileData?: Profile }> = ({ profileData }) => {
           </div>
         </div>
 
-        {/* Row 3: WebSpark Ecosystem (Full Width) */}
+        {/* Row 3: Make Bold Spark family (Full Width) */}
         <div className="row">
           <div className="col-12">
             <div className="card border-theme shadow-sm">
               <div className="card-body">
                 <h3 className="card-title h4 mb-3 d-flex align-items-center border-bottom pb-2">
-                  <CodeSquare className="text-primary me-2" /> WebSpark Ecosystem
+                  <CodeSquare className="text-primary me-2" /> Part of Make Bold Spark
                 </h3>
 
                 <p className="mb-4 text-theme">
-                  BootstrapSpark is a key component of the WebSpark suite-a collection of
-                  interconnected web applications that demonstrate different aspects of modern web
-                  development. Each app in the suite focuses on specific technologies while sharing
-                  data and services with other components.
+                  Make Bold Spark is a family of sites that follows software from the first idea to
+                  everyday use. BootstrapSpark is one of the design sites.
                 </p>
 
-                <div className="row">
-                  <div className="col-md-6">
-                    <div className="card mb-3 shadow-sm h-100 border-theme-light">
-                      <div className="card-header bg-theme-alt d-flex align-items-center">
-                        <Gear className="text-primary me-2" /> <strong>WebSpark Components</strong>
-                      </div>
-                      <div className="card-body">
-                        <div className="list-group list-group-flush">
-                          <div className="list-group-item border-0 px-0 bg-transparent">
-                            <h5 className="h6 mb-1 text-theme">
-                              BootstrapSpark <span className="badge bg-primary">Frontend</span>
-                            </h5>
-                            <p className="small mb-0 text-theme-muted">
-                              Dynamic React frontend powered by WebSpark APIs
-                            </p>
-                          </div>
-                          <div className="list-group-item border-0 px-0 bg-transparent">
-                            <h5 className="h6 mb-1 text-theme">
-                              PromptSpark <span className="badge bg-info">AI</span>
-                            </h5>
-                            <p className="small mb-0 text-theme-muted">
-                              LLM prompt engineering and management system
-                            </p>
-                          </div>
-                          <div className="list-group-item border-0 px-0 bg-transparent">
-                            <h5 className="h6 mb-1 text-theme">
-                              AsyncSpark <span className="badge bg-success">Backend</span>
-                            </h5>
-                            <p className="small mb-0 text-theme-muted">
-                              Asynchronous processing system with message queues
-                            </p>
-                          </div>
-                          <div className="list-group-item border-0 px-0 bg-transparent">
-                            <h5 className="h6 mb-1 text-theme">
-                              DataSpark <span className="badge bg-warning">Data</span>
-                            </h5>
-                            <p className="small mb-0 text-theme-muted">
-                              Data analysis and transformation services
-                            </p>
-                          </div>
-                          <div className="list-group-item border-0 px-0 bg-transparent">
-                            <h5 className="h6 mb-1 text-theme">
-                              TriviaSpark <span className="badge bg-secondary">Content</span>
-                            </h5>
-                            <p className="small mb-0 text-theme-muted">
-                              Interactive quiz and trivia engine
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="col-md-6">
-                    <div className="card mb-3 shadow-sm h-100 border-theme-light">
-                      <div className="card-header bg-theme-alt d-flex align-items-center">
-                        <Github className="text-primary me-2" />{" "}
-                        <strong>Integration Features</strong>
-                      </div>
-                      <div className="card-body">
-                        <ul className="mb-4 text-theme">
-                          <li className="mb-2">
-                            <strong>API-First Architecture:</strong>
-                            <p className="small mb-0 text-theme-muted">
-                              All WebSpark components expose and consume RESTful APIs, allowing them
-                              to work together while remaining independently deployable.
-                            </p>
-                          </li>
-                          <li className="mb-2">
-                            <strong>Shared Data Models:</strong>
-                            <p className="small mb-0 text-theme-muted">
-                              Common TypeScript interfaces and C# models ensure type safety across
-                              the frontend and backend.
-                            </p>
-                          </li>
-                          <li className="mb-2">
-                            <strong>Unified Authentication:</strong>
-                            <p className="small mb-0 text-theme-muted">
-                              Single sign-on across all WebSpark applications for seamless user
-                              experience.
-                            </p>
-                          </li>
-                          <li className="mb-2">
-                            <strong>Real-time Updates:</strong>
-                            <p className="small mb-0 text-theme-muted">
-                              SignalR connections provide push notifications from backend services
-                              to BootstrapSpark.
-                            </p>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="card mt-3 shadow-sm border-theme-light">
-                  <div className="card-header bg-theme-alt d-flex align-items-center">
-                    <CodeSquare className="text-primary me-2" /> <strong>Future Roadmap</strong>
-                  </div>
-                  <div className="card-body">
-                    <div className="row">
-                      <div className="col-md-6">
-                        <h5 className="h6 mb-3 text-theme">Integration Enhancements</h5>
-                        <ul className="small mb-4 text-theme-alt">
-                          <li className="mb-2">
-                            <strong>Support for real-time updates via SignalR</strong> leveraging
-                            WebSpark's backend infrastructure
-                          </li>
-                          <li className="mb-2">
-                            <strong>Theming and layout switching</strong> based on user preferences
-                            stored in WebSpark APIs
-                          </li>
-                        </ul>
-                      </div>
-
-                      <div className="col-md-6">
-                        <h5 className="h6 mb-3 text-theme">New Features</h5>
-                        <ul className="small mb-4 text-theme-alt">
-                          <li className="mb-2">
-                            <strong>Integration with PromptSpark GPTs</strong> for conversational
-                            components throughout the UI
-                          </li>
-                          <li className="mb-2">
-                            <strong>DataSpark visualization components</strong> for displaying live
-                            data transformations
-                          </li>
-                          <li className="mb-2">
-                            <strong>TriviaSpark interactive quizzes</strong> embedded in relevant
-                            content sections
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <ol className="list-group list-group-numbered">
+                  {familySteps.map((step) => (
+                    <li key={step.title} className="list-group-item bg-transparent text-theme">
+                      <strong>{step.title}:</strong> {step.description}{" "}
+                      {step.sites.map((site, index) => (
+                        <React.Fragment key={site.url}>
+                          {index > 0 && ", "}
+                          <a href={site.url}>{site.name}</a>
+                        </React.Fragment>
+                      ))}
+                    </li>
+                  ))}
+                </ol>
 
                 <div className="mt-4">
                   <a
-                    href="https://markhazleton.com/webspark"
+                    href="https://makeboldspark.com"
                     className="btn btn-primary d-inline-flex align-items-center me-2"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <JournalText className="me-1" /> Learn About WebSpark
+                    <JournalText className="me-1" /> See All the Sites
                   </a>
                   <a
                     href="https://github.com/MakeBoldSolutions/BootstrapSpark"
