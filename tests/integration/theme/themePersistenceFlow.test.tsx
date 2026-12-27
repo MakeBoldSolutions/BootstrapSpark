@@ -22,7 +22,7 @@ describe("theme persistence flow", () => {
     const user = userEvent.setup();
     const firstRender = renderWithThemeProviders(<ThemeHarness />);
 
-    await waitFor(() => expect(screen.getByText("Active: BootstrapSpark")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Active: Make Bold")).toBeInTheDocument());
 
     await user.click(screen.getByRole("button", { name: "Select Flatly" }));
 

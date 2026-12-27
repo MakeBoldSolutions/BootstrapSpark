@@ -6,7 +6,7 @@ import { BOOTSWATCH_THEME_IDS } from "@/data/theme-catalog/supportedThemes";
 describe("theme asset packaging", () => {
   it("keeps source and build theme assets available for the supported catalog", () => {
     const workspaceRoot = process.cwd();
-    const sourceDefaultTheme = path.join(workspaceRoot, "public", "themes", "bootstrapspark.css");
+    const sourceDefaultTheme = path.join(workspaceRoot, "public", "themes", "makebold.css");
     const publicThemesPath = path.join(workspaceRoot, "public", "themes");
 
     expect(existsSync(sourceDefaultTheme)).toBe(true);
@@ -22,7 +22,7 @@ describe("theme asset packaging", () => {
       return;
     }
 
-    expect(existsSync(path.join(docsThemesPath, "bootstrapspark.css"))).toBe(true);
+    expect(existsSync(path.join(docsThemesPath, "makebold.css"))).toBe(true);
     for (const themeId of BOOTSWATCH_THEME_IDS) {
       expect(existsSync(path.join(docsThemesPath, themeId, "bootstrap.min.css"))).toBe(true);
     }

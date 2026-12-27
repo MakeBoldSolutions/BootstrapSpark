@@ -57,7 +57,7 @@ describe("theme selection ordering", () => {
 
     renderWithThemeProviders(<ThemeOrderingHarness />);
 
-    await waitFor(() => expect(screen.getByText("Active: BootstrapSpark")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Active: Make Bold")).toBeInTheDocument());
 
     await user.click(screen.getByRole("button", { name: "Select Flatly" }));
     await user.click(screen.getByRole("button", { name: "Select Darkly" }));

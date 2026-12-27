@@ -54,7 +54,7 @@ const Header: React.FC = () => {
 
   const isThemesActive = location.pathname === "/themes";
 
-  const logoPath = "/assets/logo/makeboldspark-mark.svg";
+  const logoPath = "/assets/logo/make-bold-logo.svg";
 
   return (
     <>
@@ -67,7 +67,7 @@ const Header: React.FC = () => {
       >
         <div className="container">
           <Link className="navbar-brand d-flex align-items-center" to="/">
-            <img src={logoPath} alt="Make Bold Spark" width="24" height="24" className="me-2" />
+            <img src={logoPath} alt="Make Bold Spark" height="40" className="me-2 brand-logo" />
             <div>
               <span className="fw-bold">BootstrapSpark</span>
               <small className="d-block text-muted header-subtitle">by Mark Hazleton</small>

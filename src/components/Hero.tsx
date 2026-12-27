@@ -20,36 +20,36 @@ const familySteps = [
   {
     title: "Plan",
     description: "decide what to build before anyone writes code.",
-    sites: [{ name: "DevSpark", url: "https://dev.makeboldspark.com" }],
+    sites: [{ icon: "🛠️", name: "DevSpark", url: "https://dev.makeboldspark.com" }],
   },
   {
     title: "Build",
     description: "free .NET packages with guides and live demos.",
     sites: [
-      { name: "NuGet Packages", url: "https://nuget.makeboldspark.com" },
-      { name: "Demos", url: "https://demo.makeboldspark.com" },
+      { icon: "📦", name: "NuGet Packages", url: "https://nuget.makeboldspark.com" },
+      { icon: "🧪", name: "Demos", url: "https://demo.makeboldspark.com" },
     ],
   },
   {
     title: "Design",
     description: "see the same ideas in different frameworks.",
     sites: [
-      { name: "Tailwind Showcase", url: "https://tailwind.makeboldspark.com" },
-      { name: "UI Sample", url: "https://ui.makeboldspark.com" },
+      { icon: "🌊", name: "Tailwind Showcase", url: "https://tailwind.makeboldspark.com" },
+      { icon: "🖥️", name: "UI Sample", url: "https://ui.makeboldspark.com" },
     ],
   },
   {
     title: "Measure",
     description: "find out what really happened in a repository.",
     sites: [
-      { name: "GitHub Stats", url: "https://github-stats.makeboldspark.com" },
-      { name: "Git Spark", url: "https://git-spark.makeboldspark.com" },
+      { icon: "📊", name: "GitHub Stats", url: "https://github-stats.makeboldspark.com" },
+      { icon: "🔥", name: "Git Spark", url: "https://git-spark.makeboldspark.com" },
     ],
   },
   {
     title: "Use",
     description: "finished apps and games.",
-    sites: [{ name: "All the sites", url: "https://makeboldspark.com" }],
+    sites: [{ icon: "✨", name: "All the sites", url: "https://makeboldspark.com" }],
   },
 ];
 
@@ -100,7 +100,7 @@ const Hero: React.FC<{ profileData?: Profile }> = ({ profileData }) => {
         {/* Row 1: Main Information Section (Centered, Full Width) */}
         <div className="row justify-content-center mb-5">
           <div className="col-lg-10">
-            <div className="bg-primary bg-gradient text-white rounded-3 p-4 p-md-5 shadow-lg position-relative text-center">
+            <div className="brand-hero bg-primary bg-gradient text-white rounded-3 p-4 p-md-5 shadow-lg position-relative text-center">
               {/* Content with improved visibility */}
               <div className="position-relative">
                 <h1 className="display-4 fw-bold mb-3">{profile.name}</h1>
@@ -317,6 +317,7 @@ const Hero: React.FC<{ profileData?: Profile }> = ({ profileData }) => {
                       {step.sites.map((site, index) => (
                         <React.Fragment key={site.url}>
                           {index > 0 && ", "}
+                          <span aria-hidden="true">{site.icon}</span>{" "}
                           <a href={site.url}>{site.name}</a>
                         </React.Fragment>
                       ))}
