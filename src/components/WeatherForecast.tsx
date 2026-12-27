@@ -535,7 +535,7 @@ const WeatherForecast: React.FC = () => {
               <p className={isDark ? "" : "text-dark"}>
                 The weather data displayed on this page is powered by the OpenWeather API, accessed
                 through our secure backend service. When you search for a location, a request is
-                sent to our secured WebSpark API service, which then fetches the most up-to-date
+                sent to our secured Make Bold Spark API, which then fetches the most up-to-date
                 weather information while keeping API credentials protected.
               </p>
 

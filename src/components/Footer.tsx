@@ -64,7 +64,7 @@ const Footer: React.FC = () => {
               </a>{" "}
               ·{" "}
               <a href="https://makeboldspark.com" className="text-decoration-none">
-                MakeBoldSolutions
+                Make Bold Spark
               </a>
             </p>
             <small className="text-body-secondary d-flex align-items-center justify-content-md-start justify-content-center">

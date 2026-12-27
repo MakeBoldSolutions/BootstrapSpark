@@ -66,7 +66,7 @@ See the [Security Guide](.knowledge/guides/SECURITY.md) for details.
 graph TD
     A[React Frontend] --> B[Azure Functions API]
     A --> C[External APIs]
-    B --> D[WebSpark Backend]
+    B --> D[Make Bold Spark API]
     C --> E[OpenWeather API]
     C --> F[RSS Feeds]
     A --> G[SignalR Hub]
@@ -142,7 +142,7 @@ graph TD
 <summary><strong>🌐 APIs & Integration</strong></summary>
 
 - **SignalR 10.0** - Real-time web communication
-- **OpenWeather API** - Weather data via WebSpark proxy
+- **OpenWeather API** - Weather data via the Make Bold Spark API
 - **JokeAPI** - Entertainment content integration
 - **Leaflet 1.9** - Interactive maps and geolocation
 
@@ -374,7 +374,7 @@ We welcome contributions! Please see our [Contributing Guide](./.knowledge/guide
 
 ## 🔗 Related Projects
 
-- **[WebSpark](https://markhazleton.com)** - Backend API ecosystem
+- **[Make Bold Spark](https://makeboldspark.com)** - All the sites, and the API behind them
 - **[PromptSpark](https://promptspark.makeboldspark.com)** - AI prompt engineering
 
 ---

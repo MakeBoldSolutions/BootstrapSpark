@@ -2,9 +2,9 @@
   "name": "BootstrapSpark",
   "createdBy": "Mark Hazleton",
   "profession": "Dynamic React Frontend",
-  "introduction": "BootstrapSpark is an elegant, high-performance single-page application (SPA) built with React and Bootstrap that showcases dynamic frontend patterns powered by robust APIs from the WebSpark ecosystem.",
-  "ctaText": "Explore WebSpark",
-  "ctaLink": "https://markhazleton.com",
+  "introduction": "BootstrapSpark is an elegant, high-performance single-page application (SPA) built with React and Bootstrap that showcases dynamic frontend patterns powered by the Make Bold Spark APIs.",
+  "ctaText": "Explore Make Bold Spark",
+  "ctaLink": "https://makeboldspark.com",
   "about": "This app serves as both a demonstration and a reference implementation for modern React development practices. BootstrapSpark consumes data and services from existing APIs and showcases dynamic routing, client-side state management, and interactive Bootstrap-based UI patterns.",
   "skills": [
     "React 19",
