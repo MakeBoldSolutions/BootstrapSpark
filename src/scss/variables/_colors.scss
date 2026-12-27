@@ -6,13 +6,14 @@
 
 // MBS brand tokens
 $mbs-ink: #040605;
-$mbs-spark: #e94b1b;
-$mbs-ember: #982407;
+// The red of makeboldspark.com, with the brighter red it uses on hover.
+$mbs-spark: #982407;
+$mbs-ember: #bd3410;
 $mbs-paper: #f7f4ef;
 $mbs-cream: #eee8df;
-$mbs-smoke: #787878;
+$mbs-smoke: #5f5c58;
 $mbs-steel: #2f3a3d;
-$mbs-mint: #3fbfa8;
+$mbs-mint: #1f7a5c;
 $mbs-gold: #f2b84b;
 $mbs-white: #ffffff;
 
@@ -24,11 +25,11 @@ $orange: $mbs-spark;
 
 // Override Bootstrap default state colors
 $primary: $mbs-spark;
-$secondary: $mbs-steel;
+$secondary: $mbs-smoke;
 $success: $mbs-mint;
 $info: $mbs-steel;
 $warning: $mbs-gold;
-$danger: $mbs-ember;
+$danger: #b42318;
 
 // Custom color palette for light and dark modes
 $white: $mbs-white;
@@ -44,7 +45,7 @@ $theme-colors: (
   "accent3": $mbs-cream,
   "success": $mbs-mint,
   "warning": $mbs-gold,
-  "danger": $mbs-ember,
+  "danger": $danger,
 );
 
 // Define the light theme map with all necessary variables
@@ -66,7 +67,7 @@ $light-theme: (
   "accent3": $mbs-cream,
   "success": $mbs-mint,
   "warning": $mbs-gold,
-  "danger": $mbs-ember,
+  "danger": $danger,
 );
 
 // Define the dark theme map with all necessary variables
@@ -75,11 +76,12 @@ $dark-theme: (
   "background-alt": $mbs-steel,
   "foreground": $mbs-white,
   "foreground-alt": rgba(255, 255, 255, 0.78),
-  "foreground-muted": $mbs-smoke,
+  "foreground-muted": #a8a49d,
   "border": rgba(247, 244, 239, 0.18),
   "border-light": rgba(247, 244, 239, 0.08),
   "card-bg": $mbs-steel,
-  "accent": $mbs-spark,
+  // The brand red is too dark to read on a dark page.
+  "accent": #f0825f,
   "primary": $mbs-spark,
   "secondary": $mbs-smoke,
   "info": $mbs-smoke,
@@ -88,7 +90,7 @@ $dark-theme: (
   "accent3": $mbs-steel,
   "success": $mbs-mint,
   "warning": $mbs-gold,
-  "danger": $mbs-ember,
+  "danger": $danger,
 );
 
 // Theme switching functions

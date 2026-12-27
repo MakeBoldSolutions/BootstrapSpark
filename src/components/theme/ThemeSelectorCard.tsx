@@ -10,7 +10,7 @@ interface ThemeSelectorCardProps {
 }
 
 const previewSwatches: Record<string, string[]> = {
-  bootstrapspark: ["#843f1a", "#d2b18e", "#fef6e4"],
+  makebold: ["#982407", "#040605", "#f7f4ef"],
   flatly: ["#2c3e50", "#18bc9c", "#ecf0f1"],
   darkly: ["#375a7f", "#00bc8c", "#222222"],
   quartz: ["#6c757d", "#8b5cf6", "#f8f9fa"],

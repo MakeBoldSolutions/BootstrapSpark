@@ -4,8 +4,22 @@
 
 // All @use rules for our custom code must come first
 @use "./_variables" as vars;
+@use "./variables/colors" as brand;
+@use "./variables/typography" as type;
 @use "sass:color";
 @use "sass:map";
+
+// Bootstrap only uses our brand when these are set before it is imported.
+$primary: brand.$primary;
+$secondary: brand.$secondary;
+$success: brand.$success;
+$info: brand.$info;
+$warning: brand.$warning;
+$danger: brand.$danger;
+$light: brand.$mbs-paper;
+$dark: brand.$mbs-ink;
+$font-family-base: type.$font-family-base;
+$headings-font-weight: type.$headings-font-weight;
 
 // Import Bootstrap and external dependencies (these still use @import)
 @import "bootstrap/scss/bootstrap.scss";

@@ -64,18 +64,18 @@ const createBootswatchTheme = (
  * Product-owned source-of-truth catalog for supported runtime themes.
  */
 export const SUPPORTED_THEME_CATALOG: ThemeCatalog = {
-  version: "2026-04-13",
-  generatedFrom: "local BootstrapSpark + full Bootswatch catalog",
+  version: "2026-12-27",
+  generatedFrom: "local Make Bold + full Bootswatch catalog",
   themes: [
     {
-      id: "bootstrapspark",
-      name: "BootstrapSpark",
+      id: "makebold",
+      name: "Make Bold",
       description:
-        "The maintained first-party theme with warm accent colors and the portfolio's default visual identity.",
+        "The look of makeboldspark.com: deep red on warm paper, bold Inter Tight headings and white cards.",
       source: "first-party",
       isDefault: true,
       isSupported: true,
-      stylesheetHref: "/themes/bootstrapspark.css",
+      stylesheetHref: "/themes/makebold.css",
       colorModeHint: "light",
       order: 0,
     },

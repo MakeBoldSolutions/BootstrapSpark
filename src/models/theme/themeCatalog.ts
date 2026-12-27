@@ -83,7 +83,7 @@ export interface ThemeApplicationResult {
 /**
  * Theme applied when no valid stored preference exists.
  */
-export const DEFAULT_THEME_ID = "bootstrapspark";
+export const DEFAULT_THEME_ID = "makebold";
 /**
  * localStorage key for the user's theme preference.
  */

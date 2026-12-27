@@ -26,7 +26,7 @@ describe("theme fallback recovery", () => {
     vi.restoreAllMocks();
   });
 
-  it("rolls back to the BootstrapSpark default theme when the stylesheet application fails", async () => {
+  it("rolls back to the Make Bold default theme when the stylesheet application fails", async () => {
     const user = userEvent.setup();
     const defaultTheme = SUPPORTED_THEME_CATALOG.themes[0];
 
@@ -40,21 +40,21 @@ describe("theme fallback recovery", () => {
         activeTheme: defaultTheme,
         latencyMs: 8,
         rolledBack: true,
-        message: "Darkly could not be loaded. Restored to BootstrapSpark instead.",
+        message: "Darkly could not be loaded. Restored to Make Bold instead.",
       });
 
     renderWithThemeProviders(<RecoveryHarness />);
 
-    await waitFor(() => expect(screen.getByText("Active: BootstrapSpark")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Active: Make Bold")).toBeInTheDocument());
 
     await user.click(screen.getByRole("button", { name: "Select Darkly" }));
 
     await waitFor(() => expect(screen.getByText("Status: fallback")).toBeInTheDocument());
-    expect(screen.getByText(/Restored to BootstrapSpark/i)).toBeInTheDocument();
+    expect(screen.getByText(/Restored to Make Bold/i)).toBeInTheDocument();
     expect(
       JSON.parse(window.localStorage.getItem("bootstrapspark.themePreference") ?? "{}")
     ).toMatchObject({
-      themeId: "bootstrapspark",
+      themeId: "makebold",
     });
   });
 });

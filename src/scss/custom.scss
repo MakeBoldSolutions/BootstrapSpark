@@ -59,6 +59,18 @@ body {
   }
 }
 
+.brand-logo {
+  height: 2.6rem;
+  width: auto;
+}
+
+// The logo has dark parts, so it needs a pale background on dark themes.
+[data-bs-theme="dark"] .brand-logo {
+  background: colors.$mbs-paper;
+  border-radius: 6px;
+  padding: 3px;
+}
+
 // Navbar customization
 .navbar {
   .navbar-brand {

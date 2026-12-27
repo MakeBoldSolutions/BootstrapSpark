@@ -1,0 +1,248 @@
+/*
+ * Make Bold: the look of makeboldspark.com for Bootstrap.
+ * The brand colors that Bootstrap compiles into its components are in src/scss/variables/_colors.scss.
+ */
+:root,
+[data-bs-theme="light"] {
+  color-scheme: light;
+
+  --mb-black: #040605;
+  --mb-red: #982407;
+  --mb-red-bright: #bd3410;
+  --mb-paper: #f7f4ef;
+  --mb-ink: #161615;
+  --mb-muted: #5f5c58;
+  --mb-line: rgba(4, 6, 5, 0.14);
+
+  --bs-body-bg-rgb: 247, 244, 239;
+  --bs-body-color: var(--mb-ink);
+  --bs-link-color: var(--mb-red);
+  --bs-link-color-rgb: 152, 36, 7;
+  --bs-link-hover-color: var(--mb-red-bright);
+  --bs-link-hover-color-rgb: 189, 52, 16;
+  --bs-border-radius: 8px;
+  --bs-border-radius-sm: 6px;
+  --bs-border-radius-lg: 8px;
+  --bs-border-radius-xl: 8px;
+  --bs-border-radius-xxl: 8px;
+}
+
+body {
+  background: var(--mb-paper);
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.card-title {
+  color: var(--mb-black);
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Header */
+.navbar {
+  background: rgba(247, 244, 239, 0.94) !important;
+}
+
+.navbar-brand {
+  letter-spacing: 0 !important;
+}
+
+.navbar-brand .fw-bold {
+  font-weight: 900 !important;
+}
+
+.navbar .nav-link {
+  font-weight: 750;
+}
+
+.navbar .nav-link.active {
+  box-shadow: inset 0 -3px var(--mb-red);
+}
+
+/* Headings and text on colored areas */
+.text-white :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+}
+
+.bg-primary.text-white:not(.brand-hero) :is(h1, h2, h3, h4, h5, h6) {
+  color: #fff;
+}
+
+.alert.alert-warning {
+  color: #6b4a07;
+}
+
+.badge.bg-warning {
+  color: var(--mb-black);
+}
+
+.blockquote-footer {
+  color: var(--mb-muted);
+}
+
+/* Cards and buttons */
+.card {
+  --bs-card-border-radius: 8px;
+  --bs-card-inner-border-radius: 7px;
+  border-color: var(--mb-line);
+  box-shadow: 0 10px 30px rgba(4, 6, 5, 0.06) !important;
+}
+
+.card:hover {
+  border-color: var(--mb-red);
+}
+
+.btn {
+  font-weight: 800;
+}
+
+.btn-primary {
+  --bs-btn-hover-bg: var(--mb-red-bright);
+  --bs-btn-hover-border-color: var(--mb-red-bright);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--mb-black);
+  --bs-btn-border-color: var(--mb-line);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--mb-red);
+  --bs-btn-hover-color: var(--mb-red);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: var(--mb-red);
+  --bs-btn-active-color: var(--mb-red);
+}
+
+.accordion-button:hover {
+  background-color: rgba(152, 36, 7, 0.09);
+  color: var(--mb-black);
+}
+
+.theme-selector-hero {
+  background: #fff !important;
+}
+
+/* Page banners: a fine grid on paper with a red wedge, as on the main site */
+.hero-section {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.brand-hero {
+  background: var(--mb-paper) !important;
+  border: 1px solid var(--mb-line);
+  box-shadow: none !important;
+  color: var(--mb-ink) !important;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  text-align: left !important;
+}
+
+.brand-hero::before,
+.brand-hero::after {
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.brand-hero::before {
+  background:
+    linear-gradient(90deg, rgba(152, 36, 7, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(152, 36, 7, 0.06) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: linear-gradient(180deg, black 0%, transparent 82%);
+}
+
+.brand-hero::after {
+  background: var(--mb-red);
+  clip-path: polygon(86% 0, 100% 0, 100% 46%, 91% 39%);
+  opacity: 0.95;
+}
+
+.brand-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 900 !important;
+  line-height: 0.96;
+}
+
+.brand-hero h2 {
+  font-weight: 800 !important;
+}
+
+.brand-hero .lead {
+  color: var(--mb-muted) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.brand-hero .d-flex {
+  justify-content: flex-start !important;
+}
+
+.brand-hero .btn-light {
+  --bs-btn-bg: var(--mb-red);
+  --bs-btn-border-color: var(--mb-red);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--mb-red-bright);
+  --bs-btn-hover-border-color: var(--mb-red-bright);
+  --bs-btn-hover-color: #fff;
+}
+
+.brand-hero .btn-outline-light {
+  --bs-btn-bg: rgba(255, 255, 255, 0.8);
+  --bs-btn-border-color: var(--mb-line);
+  --bs-btn-color: var(--mb-black);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: var(--mb-red);
+  --bs-btn-hover-color: var(--mb-red);
+}
+
+@media (max-width: 767.98px) {
+  .brand-hero .lead {
+    width: 100% !important;
+  }
+
+  .brand-hero::after {
+    clip-path: polygon(91% 0, 100% 0, 100% 12%, 94% 10%);
+  }
+}
+
+/* Footer: black, with pale text */
+footer.mt-auto {
+  background: var(--mb-black);
+  --bs-link-color-rgb: 247, 244, 239;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+}
+
+footer.mt-auto p,
+footer.mt-auto .text-body-secondary,
+footer.mt-auto .link-secondary {
+  color: rgba(247, 244, 239, 0.72) !important;
+}
+
+footer.mt-auto .link-secondary:hover {
+  color: #fff !important;
+}
+
+footer.mt-auto .btn-outline-secondary {
+  --bs-btn-border-color: rgba(247, 244, 239, 0.4);
+  --bs-btn-color: var(--mb-paper);
+  --bs-btn-hover-bg: var(--mb-paper);
+  --bs-btn-hover-color: var(--mb-black);
+}

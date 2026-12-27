@@ -23,7 +23,7 @@ describe("theme catalog initialization", () => {
 
     renderWithThemeProviders(<ThemeInitializationHarness />);
 
-    await waitFor(() => expect(screen.getByText("Active: BootstrapSpark")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Active: Make Bold")).toBeInTheDocument());
 
     expect(loadThemeCatalogSpy).toHaveBeenCalledWith(
       expect.objectContaining({ attemptRemoteMetadata: true })

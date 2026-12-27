@@ -14,10 +14,7 @@ const Contact: React.FC = () => {
 
   return (
     <section id="community" className="py-4 py-lg-5">
-      <div
-        className="rounded-4 p-4 p-lg-5 mb-4 mb-lg-5 text-white shadow"
-        style={{ background: "linear-gradient(135deg, #0d6efd 0%, #198754 100%)" }}
-      >
+      <div className="brand-hero bg-primary bg-gradient rounded-4 p-4 p-lg-5 mb-4 mb-lg-5 text-white shadow">
         <div className="row g-4 align-items-center">
           <div className="col-lg-8">
             <p className="text-uppercase small mb-2 fw-semibold opacity-75">Community</p>

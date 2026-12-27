@@ -16,7 +16,7 @@ const ThemeSelectorPage: React.FC = () => {
   useEffect(() => {
     setTitle("Themes | BootstrapSpark");
     setDescription(
-      "Browse the supported BootstrapSpark and Bootswatch themes, compare their visual character, and apply one instantly across the site."
+      "Browse the Make Bold theme and the Bootswatch themes, compare their visual character, and apply one instantly across the site."
     );
   }, [setDescription, setTitle]);
 
@@ -32,9 +32,8 @@ const ThemeSelectorPage: React.FC = () => {
               Choose the site mood that fits your session.
             </h1>
             <p className="lead mb-0 text-theme-alt">
-              BootstrapSpark keeps the first-party default plus the full Bootswatch theme catalog
-              available so you can switch styles instantly, keep your choice across visits, and fall
-              back safely when external metadata is unavailable.
+              The Make Bold theme matches makeboldspark.com. You can also switch to any Bootswatch
+              theme, and this browser remembers your choice.
             </p>
           </div>
           <div className="theme-selector-summary rounded-4 p-4 bg-card border-theme shadow-sm">
@@ -65,9 +64,7 @@ const ThemeSelectorPage: React.FC = () => {
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
           <h2 className="h4 mb-1 text-theme">Supported themes</h2>
-          <p className="text-theme-muted mb-0">
-            BootstrapSpark plus every available Bootswatch theme below is selectable.
-          </p>
+          <p className="text-theme-muted mb-0">Choose Make Bold or any of the Bootswatch themes.</p>
         </div>
         {status === "loading" ? (
           <div className="d-flex align-items-center gap-2 text-theme-muted">
