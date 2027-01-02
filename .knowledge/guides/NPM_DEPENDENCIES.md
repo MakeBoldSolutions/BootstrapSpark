@@ -51,6 +51,10 @@ SignalR stays on 10.x. Version 11 adds authentication refresh, which the chat do
 
 ## Maintenance
 
+The Azure emulator's `rimraf` dependency is overridden to the root `rimraf` range (`$rimraf`). Its old 5.x dependency pins vulnerable `glob` and `minimatch` lines. [Rimraf 6's breaking change](https://github.com/isaacs/rimraf/blob/v6.0.0/CHANGELOG.md) drops Node versions below 20; this repository already requires Node 26. The published emulator references rimraf only in its own development scripts, not its runtime modules. Remove the scoped override when the emulator declares a patched cleanup chain itself. Rimraf does not publish a fixed support end date.
+
+The inherited `cookie`, `tmp`, `esbuild` and `adm-zip` security overrides have upper bounds at their next breaking release. An unbounded minimum is unsafe: fresh resolution can select an incompatible API, as `cookie@2` does by removing the `parse` export used by React Router. Review these bounds alongside upstream consumer support when updating the overrides.
+
 Use Node.js 26 and npm 12.2.0, as required by the constitution:
 
 ```sh

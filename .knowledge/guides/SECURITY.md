@@ -30,7 +30,7 @@ Client services validate supported data shapes with Zod and use fallback data wh
 
 Run the full `npm audit` as well as `npm audit --omit=dev`; the latter alone omits build and development tooling. Use the committed lockfile and validate changes with `npm run build:ci`. [Dependency usage and compatibility constraints](NPM_DEPENDENCIES.md) explain the retained packages.
 
-On January 2, 2027, compatible updates reduced the full npm audit from nine vulnerable packages (four high, five moderate) to two moderate packages: `glob` and `minimatch` below the Azure emulator's `rimraf@5`. Production-only audit results must be checked independently. This finding remains open until the dependency chain is repaired and the full audit passes.
+On January 2, 2027, the full and production-only npm audits reported zero known vulnerabilities after compatible updates and a version-scoped cleanup override for the Azure emulator. The starting lockfile had nine vulnerable packages (four high, five moderate). This is a point-in-time dependency result, not a claim that the application has no security defects. The emulator still brings deprecated transitive packages through `devcert` and `keytar`; resolving those requires an upstream emulator update or a reviewed replacement.
 
 ## GitHub scanning status
 
