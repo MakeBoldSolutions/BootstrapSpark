@@ -76,7 +76,7 @@ jobs:
           sha256sum "${TAG_NAME}-bundle.zip" > "${TAG_NAME}-bundle.sha256"
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.release_meta.outputs.tag_name }}
           name: ${{ steps.release_meta.outputs.tag_name }}
