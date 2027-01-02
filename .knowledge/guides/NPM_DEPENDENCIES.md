@@ -71,6 +71,8 @@ npm run build:ci
 
 For compatible direct updates, use `npm exec -- ncu --target minor --upgrade --reject npm`, review the manifest diff, then run `npm install` and `npm audit fix`. The `npm` rejection preserves the constitution's exact package-manager contract. Do not use `npm audit fix --force` to cross compatibility boundaries without review.
 
+Direct-package checks do not cover all installed versions. Also inspect `npm outdated --all` and `npm update --dry-run --ignore-scripts`, then use `npm update` to refresh transitive dependencies within their consumers' ranges. Keep the security override bounds in place and review version-qualified `allowScripts` entries when native build tools update. Validate the resulting lockfile with a clean installation and the full CI command.
+
 Review major releases separately, including release notes, peer requirements and application behavior. Security fixes may also require reviewing a constrained transitive dependency; document every override and its removal condition. See [Security](SECURITY.md) for audit scope and current limitations.
 
 The five `api/proxy-*/package.json` manifests declare no dependencies; the handlers use native platform APIs.

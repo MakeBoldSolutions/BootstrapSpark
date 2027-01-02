@@ -114,8 +114,8 @@
     "adm-zip": ">=0.6.0 <0.7"
   },
   "allowScripts": {
-    "@parcel/watcher@2.5.6": true,
-    "esbuild@0.28.1": true,
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
     "keytar@7.9.0": true
   }
 }
