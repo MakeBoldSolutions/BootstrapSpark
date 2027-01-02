@@ -27,7 +27,7 @@ The repository includes `.nvmrc`, `.node-version`, and `.npmrc`. Version manager
 | ----------------------- | ------------------------------------------------------------------------------------- |
 | `npm run build`         | Creates the deterministic production `docs/` artifact from local or committed source. |
 | `npm run build:deploy`  | Produces the deployable static site artifact for Azure Static Web Apps.               |
-| `npm run build:ci`      | Runs the expected CI sequence: lint, type-check, coverage, and deploy build.          |
+| `npm run build:ci`      | Runs dependency audit, formatting, lint, type-check, coverage, and deploy build.      |
 | `npm run dev`           | Starts local Vite and Sass watch tasks.                                               |
 | `npm run preview`       | Serves the built `docs/` artifact locally through Vite preview.                       |
 | `npm run sync:data`     | Explicitly refreshes remote-backed repository data into `.build/`.                    |

@@ -54,7 +54,7 @@ CI uses:
 npm run build:ci
 ```
 
-The CI build sequence runs linting, type checking, coverage, and the deploy build before deployment.
+The CI build sequence runs the full dependency audit, formatting check, linting, type checking, coverage, and the deploy build before deployment. Tag-driven release packaging uses the same checks.
 
 ## Static Data
 

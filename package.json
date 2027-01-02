@@ -15,7 +15,7 @@
     "dev:debug": "vite --debug",
     "build": "npm run clean && npm run build-css && npm run prepare:data && node node_modules/@typescript/native/bin/tsc -b && npm run generate-seo-files && vite build --mode production",
     "build:deploy": "npm run build",
-    "build:ci": "npm run lint && npm run type-check && npm run test:coverage && npm run build:deploy",
+    "build:ci": "npm audit && npm run format:check && npm run lint && npm run type-check && npm run test:coverage && npm run build:deploy",
     "build:analyze": "npm run build && node ./scripts/generate-bundle-analysis.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
