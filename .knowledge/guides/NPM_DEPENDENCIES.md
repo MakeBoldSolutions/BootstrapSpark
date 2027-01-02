@@ -51,7 +51,7 @@ The `@typescript/native` alias resolves to TypeScript 7.1.2 for CLI compilation.
 
 Sass stays on the latest 1.x line. [Sass 2 removes legacy color functions](https://github.com/sass/dart-sass/releases/tag/2.0.0) still used by Bootstrap 5.3's `_functions.scss`, including `red()`, `green()`, `blue()` and `opacity()`. Upgrading requires compatible Bootstrap SCSS first. The Sass project does not publish a fixed support end date for these release lines.
 
-SignalR stays on 10.x. Version 11 adds authentication refresh, which the chat does not use and requires corresponding hub support. The external hub's upgrade and reconnect behavior have not been verified. The [.NET 10 and 11 support table](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) lists November 14, 2028 for both framework lines; it does not provide a separate npm-client retirement date.
+Chat uses SignalR 11.0.0. [Microsoft supports cross-version connections between supported clients and servers](https://learn.microsoft.com/en-us/aspnet/core/signalr/client-features?view=aspnetcore-11.0). Live checks against the configured public hub verified two negotiated connect/disconnect cycles and automatic WebSocket reconnection after a forced client disconnect, with no chat messages sent. Version 11 adds authentication refresh when the server supports it; this application does not opt into that feature. SignalR follows the [.NET support lifecycle](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), which lists November 14, 2028 for version 11.
 
 ## Maintenance
 
