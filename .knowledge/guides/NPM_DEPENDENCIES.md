@@ -45,6 +45,8 @@
 
 DOM assertions use jest-dom 8, whose [release notes](https://github.com/testing-library/jest-dom/releases/tag/v8.0.0) explicitly support Vitest 5 and drop older Vitest versions. This matches the existing test runner; type checking and the full coverage suite verify the matcher integration. The project publishes no fixed support end date for jest-dom majors.
 
+The test environment uses jsdom 31.3. Its [major release](https://github.com/jsdom/jsdom/releases/tag/v31.0.0) improves CSS/cascade behavior and parsing fidelity, and changes the optional canvas backend. No canvas backend is installed here. Type checking and all 204 existing tests pass without changing assertions or coverage thresholds. jsdom publishes no fixed support end date for its major versions.
+
 The `@typescript/native` alias resolves to TypeScript 7.1.2 for CLI compilation. The `typescript` alias resolves to `@typescript/typescript6` for the API expected by typescript-eslint. Build, type-check and pre-commit explicitly invoke `node node_modules/@typescript/native/bin/tsc`; an unqualified `tsc` can select the compatibility compiler. [Upstream still requires TypeScript 6 as `typescript`](https://typescript-eslint.io/users/dependency-versions/#typescript-7), so do not replace that alias solely because an update tool reports TypeScript 7.
 
 Sass stays on the latest 1.x line. [Sass 2 removes legacy color functions](https://github.com/sass/dart-sass/releases/tag/2.0.0) still used by Bootstrap 5.3's `_functions.scss`, including `red()`, `green()`, `blue()` and `opacity()`. Upgrading requires compatible Bootstrap SCSS first. The Sass project does not publish a fixed support end date for these release lines.
