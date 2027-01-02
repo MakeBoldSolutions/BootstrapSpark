@@ -96,7 +96,7 @@
     "npm-check-updates": "^23.1.1",
     "prettier": "^3.10.3",
     "rimraf": "^6.1.7",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "tsx": "^4.23.18",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.79.0",
