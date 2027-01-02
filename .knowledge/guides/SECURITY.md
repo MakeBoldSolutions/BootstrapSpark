@@ -1,246 +1,44 @@
-# Security Policy & Best Practices
+# Security policy and implementation
 
-## 🔒 Security Overview
+BootstrapSpark serves a React application with Azure Functions proxies in `api/`. It also connects to external content services and a SignalR chat hub. Deployment routing and headers live in `staticwebapp.config.json`; development proxies and CSP live in `vite.config.ts`.
 
-This document outlines the security measures, policies, and best practices implemented in ReactSparkPortfolio.
+## Reporting a vulnerability
 
-## ⚠️ CRITICAL: Understanding This Architecture
+Use [GitHub private vulnerability reporting](https://github.com/MakeBoldSolutions/BootstrapSpark/security/advisories/new), which is enabled for this repository. Include the affected component, reproduction steps, impact and any proposed remediation. Keep credentials and vulnerability details out of public issues. No guaranteed response or remediation deadline is established here.
 
-**This is a FRONTEND-ONLY portfolio that pulls ALL content from external sources.**
+## Content Security Policy
 
-Unlike traditional web apps, this site doesn't have its own backend. It's a static React app that:
+Read both configuration files before changing headers. The constitution requires production and development CSP to remain synchronized. The build copies `staticwebapp.config.json` into the prebuilt `docs/` artifact consumed by Azure.
 
-- Fetches **images** from `https://markhazleton.com/img/`
-- Fetches **JSON data** from `https://markhazleton.com/projects.json` and `rss.xml`
-- Connects to **real-time chat** via `wss://makeboldspark.com/chatHub`
-- Calls **external APIs** for jokes and weather
+The current policy allows external images, fonts, media, API connections, analytics scripts, YouTube frames and the SignalR hub. Its protocol-wide image/font/media sources, `http:` allowances, inline scripts and `unsafe-eval` are broad permissions. They are compatibility constraints in the current configuration, not proof of protection against XSS. Evaluate any tightening against the real application and both environments before deploying it.
 
-**This architectural choice requires a more permissive CSP than typical security guidelines recommend.**
+`X-Frame-Options: DENY` controls whether another site can frame this application. CSP `frame-src` separately allows this application to embed YouTube; it is not configured as `none`. `X-Content-Type-Options: nosniff` is also configured.
 
-## ❌ Common Mistakes That WILL BREAK The Site
+After a header change, check home, projects, repositories, articles, themes, jokes, weather and chat in a browser. Verify external images, embedded video, development HMR, network failures and console CSP messages. Review the actual response headers after deployment.
 
-| "Security Improvement"              | What Breaks                          | Why It's Wrong                                   |
-| ----------------------------------- | ------------------------------------ | ------------------------------------------------ |
-| Remove `https://*.markhazleton.com` | ❌ Service worker can't fetch images | Images are hosted on markhazleton.com subdomains |
-| Remove `https:` from img-src        | ❌ Project screenshots don't load    | External images use various HTTPS hosts          |
-| Remove `'unsafe-inline'`            | ❌ React app won't start             | Vite injects inline scripts during dev           |
-| Remove `'unsafe-eval'`              | ❌ Hot module reload breaks          | Vite uses eval for HMR                           |
-| Remove `blob:` from worker-src      | ❌ Service worker fails              | SW uses blob URLs for initialization             |
-| Whitelist specific img domains      | ❌ New images break constantly       | Content comes from user-controlled backend       |
+## API and data boundaries
 
-## 🛡️ Security Features
+The Function handlers use origin allowlists when constructing their responses. The static host also declares wildcard CORS headers, so these handler lists are not a claim of deployment-wide origin enforcement. CORS is a browser response policy, not authentication.
 
-### 1. **Content Security Policy (CSP)**
+RSS sources are restricted to an explicit list in `api/proxy-rss/index.js`. Other proxies use fixed upstream endpoints; the joke handler validates category input. Proxy fetches have abort timeouts. Review redirect handling and response-size limits separately when changing upstream behavior.
 
-The application implements CSP headers to prevent XSS attacks and unauthorized resource loading:
+Client services validate supported data shapes with Zod and use fallback data where implemented. Chat sends messages to the external hub, and weather can send location information to its upstream service. Do not describe these integrations as entirely read-only or send secrets through them.
 
-```
-Content-Security-Policy:
-  default-src 'self';
-  connect-src 'self' https://markhazleton.com https://*.markhazleton.com https://cdnjs.cloudflare.com https://v2.jokeapi.dev https://api.openweathermap.org wss://makeboldspark.com ws://localhost:* http://localhost:* https://cloudflareinsights.com https://stats.g.doubleclick.net https://www.google.com;
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com;
-  style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
-  img-src 'self' data: https: http: blob:;
-  font-src 'self' data: https:;
-  media-src 'self' https: http:;
-  frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;
-  worker-src 'self' blob:;
-```
+`src/config/env.ts` validates `VITE_SIGNALR_HUB_URL` and falls back to the default hub. Vite exposes `VITE_*` variables to browser code: they must contain public configuration, never secrets. Keep `.env`, credentials, tokens, database files and local Azure settings out of source control.
 
-**Key Points**:
+## Dependency maintenance
 
-- `connect-src` includes wildcard for markhazleton.com subdomains to support service worker fetches
-- `connect-src` also allows the Google analytics endpoints used by Cloudflare Zaraz
-- `img-src`, `font-src`, `media-src` use protocol-level wildcards for flexibility with external resources
-- Service workers (`worker-src`) can load from same origin and blob URLs
+Run the full `npm audit` as well as `npm audit --omit=dev`; the latter alone omits build and development tooling. Use the committed lockfile and validate changes with `npm run build:ci`. [Dependency usage and compatibility constraints](NPM_DEPENDENCIES.md) explain the retained packages.
 
-**⚠️ Known CSP "Issues" That Are Actually Required:**
+On January 2, 2027, compatible updates reduced the full npm audit from nine vulnerable packages (four high, five moderate) to two moderate packages: `glob` and `minimatch` below the Azure emulator's `rimraf@5`. Production-only audit results must be checked independently. This finding remains open until the dependency chain is repaired and the full audit passes.
 
-| Directive     | Standard Recommendation    | This Site's Requirement          | Rationale                                                        |
-| ------------- | -------------------------- | -------------------------------- | ---------------------------------------------------------------- |
-| `script-src`  | Remove 'unsafe-inline'     | ✅ MUST keep 'unsafe-inline'     | Vite injects inline scripts. Use nonces in prod if needed.       |
-| `script-src`  | Remove 'unsafe-eval'       | ✅ MUST keep 'unsafe-eval'       | Required for Vite HMR in development.                            |
-| `img-src`     | Whitelist specific domains | ✅ MUST use `https:` wildcard    | Images come from user-managed markhazleton.com - domains change. |
-| `connect-src` | Avoid wildcards            | ✅ MUST use `*.markhazleton.com` | Service worker needs to fetch from any subdomain.                |
-| `worker-src`  | Only 'self'                | ✅ MUST include `blob:`          | Service worker initialization requires blob URLs.                |
+## GitHub scanning status
 
-**Why This CSP Is Secure Enough:**
+Checked January 2, 2027:
 
-- 🔒 **No user-generated content** - All content is managed by site owner
-- 🔒 **External APIs are read-only** - No data is sent to third parties
-- 🔒 **frame-src 'none'** - Prevents clickjacking attacks
-- 🔒 **Protocol restrictions** - Only HTTPS allowed for external resources
-- 🔒 **'self' default** - All unlisted resources must come from same origin
+- Dependabot security updates are enabled; the starting default branch had 17 open alerts. npm results and GitHub alert counts measure different things and can update at different times.
+- CodeQL default setup is `not-configured`; the code-scanning alerts API returns `no analysis found`. This is a missing analysis, not zero findings.
+- Secret scanning and push protection are disabled. The API cannot supply a clean secret-scanning result while disabled.
+- Private vulnerability reporting is enabled.
 
-**CSP Testing Checklist (Run BEFORE deploying CSP changes):**
-
-```bash
-npm run dev
-```
-
-Then verify in browser:
-
-- [ ] Home page loads without errors
-- [ ] Projects page shows images from markhazleton.com
-- [ ] Articles page loads RSS feed
-- [ ] About page renders properly
-- [ ] Joke page fetches jokes
-- [ ] Weather page gets forecast
-- [ ] Chat connects via WebSocket
-- [ ] Service worker registers successfully
-- [ ] No CSP violations in browser console
-
-### 2. **CORS Protection**
-
-API endpoints use a whitelist-based CORS policy instead of wildcard (`*`):
-
-**Allowed Origins:**
-
-- `https://Bootstrap.makeboldspark.com` (Production)
-- `https://markhazleton.github.io` (GitHub Pages)
-- `http://localhost:3000` (Local Development)
-- `http://127.0.0.1:3000` (Local Development)
-
-**Implementation** (Azure Functions):
-
-```javascript
-const ALLOWED_ORIGINS = [
-  "https://Bootstrap.makeboldspark.com",
-  "https://markhazleton.github.io",
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-];
-
-const origin = req.headers.origin || req.headers.referer;
-const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-
-context.res.headers = {
-  "Access-Control-Allow-Origin": allowedOrigin,
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
-  "Access-Control-Allow-Credentials": "false",
-};
-```
-
-### 3. **Input Validation**
-
-All API endpoints validate and sanitize inputs:
-
-- **Joke API**: Validates category against whitelist
-- **RSS Proxy**: Validates RSS source URLs against whitelist (prevents SSRF)
-- **Projects API**: Validates response structure before transformation
-
-### 4. **SSRF Protection**
-
-The RSS proxy function prevents Server-Side Request Forgery by whitelisting allowed RSS sources:
-
-```javascript
-const ALLOWED_RSS_SOURCES = [
-  "https://markhazleton.com/rss.xml",
-  "https://markhazleton.com/feed",
-  "https://frogsfolly.com/rss.xml",
-];
-```
-
-### 5. **Security Headers**
-
-The following security headers are enforced:
-
-- **X-Content-Type-Options**: `nosniff` - Prevents MIME type sniffing
-- **X-Frame-Options**: `DENY` - Prevents clickjacking
-- **X-XSS-Protection**: `1; mode=block` - Enables XSS filter
-- **Cache-Control**: Appropriate caching policies per resource type
-
-### 6. **TypeScript Strict Mode**
-
-Enhanced TypeScript strictness prevents many common vulnerabilities:
-
-```json
-{
-  "strict": true,
-  "noUnusedLocals": true,
-  "noUnusedParameters": true,
-  "noFallthroughCasesInSwitch": true,
-  "noUncheckedIndexedAccess": true,
-  "noImplicitOverride": true,
-  "exactOptionalPropertyTypes": true
-}
-```
-
-### 7. **Dependency Management**
-
-- Regular dependency audits via `npm audit`
-- No known vulnerabilities in current dependencies
-- Automated Dependabot updates (GitHub)
-- Version pinning for critical dependencies
-
-## 🔐 Environment Variables
-
-Sensitive configuration is externalized via environment variables. See [Vite environment declarations](../../src/vite-env.d.ts) for available options.
-
-**Never commit:**
-
-- `.env` files
-- API keys or secrets
-- Credentials or tokens
-- Local configuration files
-
-## 🚨 Reporting Security Issues
-
-If you discover a security vulnerability, please:
-
-1. **DO NOT** open a public GitHub issue
-2. Email security concerns to: [Your security contact email]
-3. Include:
-   - Description of the vulnerability
-   - Steps to reproduce
-   - Potential impact
-   - Suggested fix (if any)
-
-We aim to respond within 48 hours and provide a fix within 7 days for critical issues.
-
-## 🛠️ Security Checklist for Developers
-
-- [ ] Never log sensitive information
-- [ ] Validate all user inputs
-- [ ] Use parameterized queries (if using databases)
-- [ ] Keep dependencies up to date
-- [ ] Use HTTPS in production
-- [ ] Implement proper error handling
-- [ ] Review code for XSS vulnerabilities
-- [ ] Test CORS policies
-- [ ] Run security audits before releases
-- [ ] Use environment variables for secrets
-
-## 📚 Additional Resources
-
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [CSP Best Practices](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)
-- [Azure Security Best Practices](https://docs.microsoft.com/en-us/azure/security/)
-- [React Security Best Practices](https://reactjs.org/docs/dom-elements.html#dangerouslysetinnerhtml)
-
-## 📅 Security Update History
-
-| Date       | Version | Changes                                                       |
-| ---------- | ------- | ------------------------------------------------------------- |
-| 2026-01-30 | 1.1.0   | Implemented CORS whitelist, input validation, SSRF protection |
-| 2026-01-30 | 1.0.1   | Enhanced TypeScript strictness                                |
-| 2025-12-01 | 1.0.0   | Initial security implementation                               |
-
-## 🔄 Regular Security Tasks
-
-- **Weekly**: Review dependency updates
-- **Monthly**: Run security audit (`npm audit`)
-- **Quarterly**: Review and update CORS whitelist
-- **Annually**: Full security review and penetration testing
-
----
-
-**Last Updated**: January 30, 2026
-
-## Dependency Audit — 2026-10-11
-
-The cleanup validation ran `npm audit`: six high-severity findings remain in development tooling, through the SWA CLI certificate chain (`selfsigned` / `node-forge`) and static-copy watcher chain (`chokidar` / `braces`). The registry currently offers no patched `node-forge` or `braces` release. Updating static-copy to 4.1.1 does not remove its vulnerable watcher chain. The suggested force fixes downgrade the top-level tools to obsolete releases; they were not applied.
-
-`npm audit --omit=dev` reports zero findings. This does not clear the development-tooling findings; recheck upstream releases and run the full audit before future dependency changes. The deprecated jest-dom 6.10.0 release was replaced with 7.0.1 and validated with the test suite.
-
-Rechecked on 2026-10-12 after the Vitest 5.0.4 patch update: six development-tooling findings remain, with zero production findings. Registry versions for braces and node-forge remain 3.0.3 and 1.4.0; no patched upstream version was available.
+A local pattern scan is not a substitute for secret scanning or a full security review. Never print suspected credential values when reporting a location. Changes to repository security settings require the owner's approval.

@@ -1,63 +1,68 @@
 # NPM dependencies
 
-Rechecked on 2026-10-12 with npm audit, npm outdated, ncu, direct-usage inspection, npm ls and the CI build. The last clean-install validation was on 2026-10-11. Every direct package has a runtime, asset, type, test or command use below. Transitive dependencies are managed by package-lock.json.
+`package.json` declares the supported direct dependency ranges; `package-lock.json` records the exact reproducible installation. Check those files for versions rather than maintaining a second version list here.
 
-| Package                       | Requested version                    | Group       | Use                                                                 |
-| ----------------------------- | ------------------------------------ | ----------- | ------------------------------------------------------------------- |
-| `@microsoft/signalr`          | `^10.0.11`                           | Runtime     | Chat.tsx hub connection                                             |
-| `bootstrap`                   | `^5.3.8`                             | Runtime     | src/scss/styles.scss and src/main.tsx styles and UI runtime         |
-| `bootstrap-icons`             | `^1.13.2`                            | Runtime     | src/main.tsx icon CSS/fonts                                         |
-| `bootswatch`                  | `^5.3.8`                             | Runtime     | scripts/sync-bootswatch-themes.mjs local theme assets               |
-| `date-fns`                    | `^4.4.0`                             | Runtime     | About.tsx and Articles.tsx date formatting                          |
-| `leaflet`                     | `^1.9.4`                             | Runtime     | MapComponent.tsx map API and assets                                 |
-| `react`                       | `^19.3.0`                            | Runtime     | src/main.tsx and components rendering/hooks                         |
-| `react-bootstrap`             | `^2.10.10`                           | Runtime     | src/components/ Bootstrap React components                          |
-| `react-bootstrap-icons`       | `^1.11.6`                            | Runtime     | src/components/ SVG icon components                                 |
-| `react-dom`                   | `^19.3.0`                            | Runtime     | src/main.tsx createRoot                                             |
-| `react-leaflet`               | `^5.0.0`                             | Runtime     | MapComponent.tsx React map components                               |
-| `react-markdown`              | `^10.1.0`                            | Runtime     | Chat.tsx markdown messages                                          |
-| `react-router-dom`            | `^7.18.4`                            | Runtime     | src/App.tsx and Header.tsx routes/navigation                        |
-| `zod`                         | `^4.6.6`                             | Runtime     | src/models/ runtime model validation                                |
-| `@azure/static-web-apps-cli`  | `^2.0.10`                            | Development | package.json dev:swa and preview:swa local emulator                 |
-| `@eslint/js`                  | `^10.0.1`                            | Development | eslint.config.js recommended lint rules                             |
-| `@rollup/plugin-strip`        | `^3.0.4`                             | Development | vite.config.ts production console/assert stripping                  |
-| `@testing-library/jest-dom`   | `^7.0.1`                             | Development | src/test/setup.ts Vitest DOM matchers                               |
-| `@testing-library/react`      | `^16.3.3`                            | Development | tests/ and src/test/setup.ts rendering/cleanup                      |
-| `@testing-library/user-event` | `^14.6.7`                            | Development | tests/ simulated user input                                         |
-| `@types/leaflet`              | `^1.9.22`                            | Development | TypeScript declarations for MapComponent.tsx Leaflet API            |
-| `@typescript/native`          | `npm:typescript@^7.0.2`              | Development | Explicit native compiler used by build and type-check scripts       |
-| `@types/node`                 | `^26.6.5`                            | Development | Node API declarations for configs and scripts                       |
-| `@types/react`                | `^19.3.0`                            | Development | TypeScript JSX/React component declarations                         |
-| `@types/react-dom`            | `^19.3.0`                            | Development | TypeScript createRoot declarations                                  |
-| `@vitejs/plugin-react`        | `^6.1.2`                             | Development | vite.config.ts and vitest.config.ts transforms/refresh              |
-| `@vitest/coverage-v8`         | `^5.0.4`                             | Development | vitest.config.ts coverage provider and test:coverage                |
-| `@vitest/ui`                  | `^5.0.4`                             | Development | package.json test:ui interactive runner                             |
-| `concurrently`                | `^10.0.6`                            | Development | package.json start/dev Vite and Sass watchers                       |
-| `eslint`                      | `^10.12.0`                           | Development | package.json lint and lint-staged checks                            |
-| `eslint-plugin-react-hooks`   | `^7.1.1`                             | Development | eslint.config.js hook rules                                         |
-| `eslint-plugin-react-refresh` | `^0.5.7`                             | Development | eslint.config.js Fast Refresh export rules                          |
-| `fontawesome-free`            | `^1.0.4`                             | Development | vite.config.ts and fontawesome-custom.css icon fonts                |
-| `globals`                     | `^17.13.0`                           | Development | eslint.config.js browser globals                                    |
-| `husky`                       | `^9.1.7`                             | Development | package.json prepare and .husky/pre-commit Git hooks                |
-| `jsdom`                       | `^30.1.2`                            | Development | vitest.config.ts test environment                                   |
-| `lint-staged`                 | `^17.6.0`                            | Development | .husky/pre-commit and package.json staged checks                    |
-| `npm-check-updates`           | `^23.1.1`                            | Development | package.json update:check/update:safe/update:major ncu CLI          |
-| `prettier`                    | `^3.9.10`                            | Development | package.json format/format:check and lint-staged formatting         |
-| `rimraf`                      | `^6.1.3`                             | Development | package.json clean output/cache removal                             |
-| `sass`                        | `^1.105.1`                           | Development | package.json build-css/watch-css SCSS compilation                   |
-| `tsx`                         | `^4.23.15`                           | Development | package.json generate-sitemap/generate-robots TypeScript loader     |
-| `typescript`                  | `npm:@typescript/typescript6@^6.0.2` | Development | TypeScript 6 compiler API for typescript-eslint and related tooling |
-| `typescript-eslint`           | `^8.71.1`                            | Development | eslint.config.js TypeScript lint configuration                      |
-| `vite`                        | `^8.3.4`                             | Development | package.json dev/build/preview and configs bundler/server           |
-| `vite-plugin-static-copy`     | `^4.1.1`                             | Development | vite.config.ts fonts, RSS and fallback copying                      |
-| `vitest`                      | `^5.0.4`                             | Development | tests/, vitest.config.ts and test scripts runner                    |
+## Runtime packages
 
-## Compatibility and removals
+| Packages                                   | Use                                              |
+| ------------------------------------------ | ------------------------------------------------ |
+| `react`, `react-dom`                       | Application rendering and hooks                  |
+| `react-router-dom`                         | Client-side routes and navigation                |
+| `bootstrap`, `bootswatch`                  | Bootstrap SCSS and locally packaged theme assets |
+| `bootstrap-icons`, `react-bootstrap-icons` | Icon fonts and SVG components                    |
+| `react-bootstrap`                          | Bootstrap React components                       |
+| `date-fns`                                 | About and article date formatting                |
+| `leaflet`, `react-leaflet`                 | Weather maps                                     |
+| `@microsoft/signalr`                       | Chat hub connection                              |
+| `react-markdown`                           | Chat message rendering                           |
+| `zod`                                      | Runtime data and environment validation          |
 
-TypeScript 7.0.2 performs CLI compilation and type checking. The `typescript` npm alias retains the TypeScript 6 API through the compatibility package for typescript-eslint, whose peer range remains below 6.1. Both packages are actively used. Build and type-check scripts explicitly invoke `node node_modules/@typescript/native/bin/tsc`; the unqualified `tsc` shortcut can resolve to the old compiler because the compatibility package also brings a TypeScript 6 dependency. Inspect each alias independently when using ncu or npm outdated; do not replace the compatibility alias with TypeScript 7 until API consumers support it.
+## Development packages
 
-Removed unused direct `ts-node` (SEO scripts use `tsx`) and `baseline-browser-mapping` (no direct consumer). Transitive copies may remain if another tool needs them. Leaflet and React Leaflet moved to runtime dependencies. Added npm-check-updates so update scripts work after clean install, and @types/node for directly used Node APIs.
+| Packages                                                                             | Use                                                               |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `@azure/static-web-apps-cli`                                                         | Optional Azure emulator through `dev:swa` and `preview:swa`       |
+| `vite`, `@vitejs/plugin-react`                                                       | Development server, JSX transforms and production bundling        |
+| `@rollup/plugin-strip`                                                               | Production console/assert stripping                               |
+| `vite-plugin-static-copy`                                                            | Packaged fonts, RSS, repository data and deployment configuration |
+| `fontawesome-free`                                                                   | Fonts referenced by `src/css/fontawesome-custom.css`              |
+| `sass`                                                                               | `build-css` and `watch-css`                                       |
+| `@typescript/native`                                                                 | Explicit native compiler for build and type checking              |
+| `typescript`                                                                         | TypeScript 6 API compatibility package for lint tooling           |
+| `@types/node`, `@types/react`, `@types/react-dom`, `@types/leaflet`                  | Directly used type declarations                                   |
+| `eslint`, `@eslint/js`, `typescript-eslint`, `globals`                               | Lint configuration and TypeScript rules                           |
+| `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`                           | Hooks and Fast Refresh checks                                     |
+| `vitest`, `@vitest/coverage-v8`, `@vitest/ui`                                        | Tests, enforced coverage and optional test UI                     |
+| `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` | Component rendering, interaction and assertions                   |
+| `jsdom`                                                                              | Test browser environment                                          |
+| `concurrently`                                                                       | Combined Vite and Sass development processes                      |
+| `rimraf`                                                                             | Generated build output and cache cleanup                          |
+| `tsx`                                                                                | TypeScript SEO generation scripts                                 |
+| `prettier`, `husky`, `lint-staged`                                                   | Formatting and commit gates                                       |
+| `npm-check-updates`                                                                  | Dependency update commands                                        |
 
-The full audit still reports six high-severity development-tooling findings. See [Security](SECURITY.md#dependency-audit--2026-10-11) for affected chains and remediation limits.
+## Compatibility constraints
 
-The five `api/proxy-*/package.json` manifests declare no dependencies; their handlers use native platform APIs.
+The `@typescript/native` alias resolves to TypeScript 7.1.2 for CLI compilation. The `typescript` alias resolves to `@typescript/typescript6` for the API expected by typescript-eslint. Build, type-check and pre-commit explicitly invoke `node node_modules/@typescript/native/bin/tsc`; an unqualified `tsc` can select the compatibility compiler. [Upstream still requires TypeScript 6 as `typescript`](https://typescript-eslint.io/users/dependency-versions/#typescript-7), so do not replace that alias solely because an update tool reports TypeScript 7.
+
+Sass stays on the latest 1.x line. [Sass 2 removes legacy color functions](https://github.com/sass/dart-sass/releases/tag/2.0.0) still used by Bootstrap 5.3's `_functions.scss`, including `red()`, `green()`, `blue()` and `opacity()`. Upgrading requires compatible Bootstrap SCSS first. The Sass project does not publish a fixed support end date for these release lines.
+
+SignalR stays on 10.x. Version 11 adds authentication refresh, which the chat does not use and requires corresponding hub support. The external hub's upgrade and reconnect behavior have not been verified. The [.NET 10 and 11 support table](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) lists November 14, 2028 for both framework lines; it does not provide a separate npm-client retirement date.
+
+## Maintenance
+
+Use Node.js 26 and npm 12.2.0, as required by the constitution:
+
+```sh
+npm ci
+npm audit
+npm outdated
+npm run update:check
+npm run build:ci
+```
+
+For compatible direct updates, use `npm exec -- ncu --target minor --upgrade --reject npm`, review the manifest diff, then run `npm install` and `npm audit fix`. The `npm` rejection preserves the constitution's exact package-manager contract. Do not use `npm audit fix --force` to cross compatibility boundaries without review.
+
+Review major releases separately, including release notes, peer requirements and application behavior. Security fixes may also require reviewing a constrained transitive dependency; document every override and its removal condition. See [Security](SECURITY.md) for audit scope and current limitations.
+
+The five `api/proxy-*/package.json` manifests declare no dependencies; the handlers use native platform APIs.
