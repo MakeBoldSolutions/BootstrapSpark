@@ -2,12 +2,7 @@ import { RepositoryCardViewModel } from "../models/Repository";
 
 /** Sort options supported by the repository discovery controls. */
 export type RepositorySortOption =
-  | "featured"
-  | "activity"
-  | "stars"
-  | "updated"
-  | "name-asc"
-  | "name-desc";
+  "featured" | "activity" | "stars" | "updated" | "name-asc" | "name-desc";
 
 const hasTag = (repo: RepositoryCardViewModel, tag: string): boolean =>
   repo.statusTags.some((value) => value.toLowerCase() === tag.toLowerCase());

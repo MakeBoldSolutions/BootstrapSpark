@@ -20,6 +20,8 @@ agents-registry.json
 # Generated files
 *.min.js
 *.min.css
+src/css/styles.css
+src/css/styles.css.map
 
 # Cache directories
 .cache
